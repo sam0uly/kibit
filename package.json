@@ -1,0 +1,17 @@
+{
+  "name": "kibit-monorepo",
+  "private": true,
+  "version": "0.1.0",
+  "packageManager": "bun@1.4.4",
+  "workspaces": [
+    "packages/*",
+    "web"
+  ],
+  "scripts": {
+    "dev": "bun run build:pkg && bun run --cwd web dev",
+    "build:pkg": "bun run --cwd packages/kibit build",
+    "build:web": "bun run --cwd web build",
+    "build": "bun run build:pkg && bun run build:web",
+    "test": "bun run build:pkg && bun --cwd packages/kibit test"
+  }
+}

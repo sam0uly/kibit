@@ -1,0 +1,10 @@
+node_modules/
+dist/
+*.tgz
+package-lock.json
+.npmrc
+.DS_Store
+.vite/
+web/public/elm.js
+web/public/kibit-data.json
+web/elm/elm-stuff/
