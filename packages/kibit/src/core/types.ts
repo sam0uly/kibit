@@ -18,7 +18,8 @@ export type AgentCategory =
   | 'nature'
   | 'objects'
   | 'arcade'
-  | 'rpg';
+  | 'rpg'
+  | 'cosmos';
 
 export interface CategoryMeta {
   id: AgentCategory;
@@ -33,6 +34,7 @@ export const AGENT_CATEGORIES: readonly CategoryMeta[] = [
   { id: 'objects', code: '03', label: 'Objects', subtitle: 'Everyday artifacts alive' },
   { id: 'arcade', code: '04', label: 'Arcade', subtitle: 'Coin-op & cabinet legends' },
   { id: 'rpg', code: '05', label: 'Retro rpg', subtitle: 'Dungeon & fantasy kin' },
+  { id: 'cosmos', code: '06', label: 'Cosmos', subtitle: 'Orbital & deep space' },
 ] as const;
 
 export type AgentId = string;
