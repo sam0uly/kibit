@@ -58,8 +58,8 @@ export function resolvePalette(
   const accent = overrides?.accent ?? base.accent;
   const eye = overrides?.eye ?? base.eye;
   const screen = overrides?.screen ?? base.screen;
-  const shade = flat ? primary : overrides?.shade ?? base.shade ?? shadeColor(primary, -0.26);
-  const highlight = flat ? primary : overrides?.highlight ?? base.highlight ?? shadeColor(primary, 0.28);
+  const shade = overrides?.shade ?? base.shade ?? (flat ? primary : shadeColor(primary, -0.26));
+  const highlight = overrides?.highlight ?? base.highlight ?? (flat ? primary : shadeColor(primary, 0.28));
   const mouth = overrides?.mouth ?? base.mouth ?? accent;
 
   return {
