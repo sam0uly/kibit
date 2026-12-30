@@ -1,0 +1,28 @@
+import type { AgentCategory, AgentIconData, AgentId, RawAgentIcon } from './types.js';
+
+const ALL_RAW_ICONS: readonly RawAgentIcon[] = [];
+
+export const AGENT_ICONS: readonly AgentIconData[] = ALL_RAW_ICONS.map((item, idx) => ({
+  ...item,
+  index: String(idx + 1).padStart(3, '0')
+}));
+
+export const AGENT_ICON_MAP: Record<string, AgentIconData> = AGENT_ICONS.reduce(
+  (acc, item) => {
+    acc[item.id] = item;
+    return acc;
+  },
+  {} as Record<string, AgentIconData>
+);
+
+export function getAgentIcon(id: AgentId): AgentIconData {
+  const found = AGENT_ICON_MAP[id];
+  if (!found) {
+    throw new Error(`Unknown kibit icon "${id}". Total registered: ${AGENT_ICONS.length}`);
+  }
+  return found;
+}
+
+export function getIconsByCategory(category: AgentCategory): AgentIconData[] {
+  return AGENT_ICONS.filter((icon) => icon.category === category);
+}
