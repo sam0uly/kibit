@@ -5,8 +5,8 @@
   "type": "module",
   "scripts": {
     "generate:llms": "bun scripts/generate-llms.mjs",
-    "dev": "vite --host 127.0.0.1 --port 5173",
-    "build": "tsc --noEmit && vite build",
+    "dev": "bun run generate:llms && vite --host 127.0.0.1 --port 5173",
+    "build": "bun run generate:llms && tsc --noEmit && vite build",
     "preview": "vite preview --host 127.0.0.1 --port 4173"
   },
   "dependencies": {
