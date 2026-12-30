@@ -26,10 +26,36 @@ import { KibitLogo } from './components/KibitLogo';
 import { SearchModal } from './components/SearchModal';
 import { ThemeWallTransition } from './components/ThemeWallTransition';
 
+const VALID_CATEGORIES = new Set<string>(AGENT_CATEGORIES.map((c) => c.id));
+
+function readCategoryFromUrl(): 'all' | AgentCategory {
+  if (typeof window === 'undefined') return 'all';
+  const param = new URLSearchParams(window.location.search).get('world')?.trim().toLowerCase();
+  if (param && VALID_CATEGORIES.has(param)) {
+    return param as AgentCategory;
+  }
+  return 'all';
+}
+
+function writeCategoryToUrl(category: 'all' | AgentCategory): void {
+  if (typeof window === 'undefined') return;
+  const url = new URL(window.location.href);
+  if (category === 'all') {
+    url.searchParams.delete('world');
+  } else {
+    url.searchParams.set('world', category);
+  }
+  const next = `${url.pathname}${url.search}${url.hash}`;
+  const current = `${window.location.pathname}${window.location.search}${window.location.hash}`;
+  if (next !== current) {
+    window.history.pushState(null, '', next);
+  }
+}
+
 export const App: React.FC = () => {
   const stageRef = useRef<DragStageHandle | null>(null);
   const [theme, setTheme] = useState<StudioTheme>('light');
-  const [selectedCategory, setSelectedCategory] = useState<'all' | AgentCategory>('all');
+  const [selectedCategory, setSelectedCategory] = useState<'all' | AgentCategory>(readCategoryFromUrl);
   const [globalState, setGlobalState] = useState<AgentState>('idle');
   const [globalFlavor, setGlobalFlavor] = useState<PixelFlavor>('2d');
   const [zoom, setZoom] = useState<number>(1);
@@ -133,16 +159,31 @@ export const App: React.FC = () => {
 
   const handleCategoryChange = useCallback((next: 'all' | AgentCategory) => {
     setSelectedCategory(next);
+    writeCategoryToUrl(next);
+  }, []);
+
+  useEffect(() => {
+    const onPopState = () => {
+      setSelectedCategory(readCategoryFromUrl());
+    };
+    window.addEventListener('popstate', onPopState);
+    return () => window.removeEventListener('popstate', onPopState);
   }, []);
 
   const handleSelectIcon = useCallback((icon: AgentIconData) => {
     setSelectedId(icon.id);
   }, []);
 
-  const handleSelectFromSearch = useCallback((icon: AgentIconData) => {
-    setSearchOpen(false);
-    setSelectedId(icon.id);
-  }, []);
+  const handleSelectFromSearch = useCallback(
+    (icon: AgentIconData) => {
+      setSearchOpen(false);
+      if (selectedCategory !== 'all' && icon.category !== selectedCategory) {
+        handleCategoryChange('all');
+      }
+      setSelectedId(icon.id);
+    },
+    [selectedCategory, handleCategoryChange]
+  );
 
   // Global Search Hijack: Ctrl+F / Cmd+F, Ctrl+K / Cmd+K, and `/`
   useEffect(() => {
