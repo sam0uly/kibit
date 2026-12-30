@@ -24,7 +24,8 @@ export type AgentCategory =
   | 'yokai'
   | 'music'
   | 'cyber'
-  | 'elements';
+  | 'elements'
+  | 'ocean';
 
 export interface CategoryMeta {
   id: AgentCategory;
@@ -45,6 +46,7 @@ export const AGENT_CATEGORIES: readonly CategoryMeta[] = [
   { id: 'music', code: '09', label: 'Synth', subtitle: 'Audio, lo-fi & chiptune' },
   { id: 'cyber', code: '10', label: 'Cyber', subtitle: 'Dev, kernel & hacker lore' },
   { id: 'elements', code: '11', label: 'Elements', subtitle: 'Weather & micro-worlds' },
+  { id: 'ocean', code: '12', label: 'Deep sea', subtitle: 'Reef & marine life' },
 ] as const;
 
 export type AgentId = string;
