@@ -1563,18 +1563,18 @@ body,
 }
 
 .hack-grid {
-  box-sizing: border-box;
-  width: 100%;
-  height: auto;
-  aspect-ratio: 1;
+  box-sizing: content-box;
+  width: 224px;
+  height: 224px;
   display: grid;
-  grid-template-columns: repeat(16, 1fr);
-  grid-template-rows: repeat(16, 1fr);
+  grid-template-columns: repeat(16, 14px);
+  grid-template-rows: repeat(16, 14px);
   border: 2px solid var(--border-strong, var(--ink-primary));
   user-select: none;
   touch-action: none;
   cursor: crosshair;
-  background-size: 24px 24px;
+  background-size: 28px 28px;
+  background-position: 0 0, 0 14px, 14px -14px, -14px 0;
 }
 
 .hack-grid[data-surface='light'] {

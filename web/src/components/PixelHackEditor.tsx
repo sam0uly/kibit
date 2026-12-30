@@ -255,8 +255,8 @@ export const PixelHackEditor: React.FC<PixelHackEditorProps> = ({
     const el = gridRef.current;
     if (!el || el.clientWidth === 0 || el.clientHeight === 0) return null;
     const rect = el.getBoundingClientRect();
-    const x = Math.floor(((clientX - rect.left) / rect.width) * 16);
-    const y = Math.floor(((clientY - rect.top) / rect.height) * 16);
+    const x = Math.floor(((clientX - rect.left - el.clientLeft) / el.clientWidth) * 16);
+    const y = Math.floor(((clientY - rect.top - el.clientTop) / el.clientHeight) * 16);
     if (x < 0 || x >= 16 || y < 0 || y >= 16) return null;
     return { x, y };
   };
