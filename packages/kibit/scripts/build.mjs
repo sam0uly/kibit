@@ -68,4 +68,48 @@ const vueIndexDts =
 writeFileSync(resolve(vueDist, 'index.js'), vueIndexJs, 'utf8');
 writeFileSync(resolve(vueDist, 'index.d.ts'), vueIndexDts, 'utf8');
 
+// 6. Emit Svelte components (base + all named wrappers + index.js + index.d.ts)
+mkdirSync(svelteDist, { recursive: true });
+copyFileSync(
+  resolve(pkgRoot, 'src/svelte/PixelAgent.svelte'),
+  resolve(svelteDist, 'PixelAgent.svelte')
+);
+
+for (const icon of AGENT_ICONS) {
+  const wrapperSvelte = `<script>
+  import PixelAgent from './PixelAgent.svelte';
+</script>
+
+<PixelAgent name="${icon.id}" {...$$props} on:pixelClick on:pixelEnter on:pixelLeave on:agentClick />
+`;
+  writeFileSync(resolve(svelteDist, `${icon.componentName}.svelte`), wrapperSvelte, 'utf8');
+}
+
+const svelteIndexJs =
+  [
+    `export { default as PixelAgent } from './PixelAgent.svelte';`,
+    ...AGENT_ICONS.map(
+      (icon) =>
+        `export { default as ${icon.componentName} } from './${icon.componentName}.svelte';`
+    )
+  ].join('\n') + '\n';
+
+const svelteIndexDts = `import type { Component } from 'svelte';
+import type { AgentComponentProps, AgentId } from '../core/types.js';
+
+export type SveltePixelAgentProps = AgentComponentProps & {
+  name: AgentId;
+  class?: string;
+  animated?: boolean;
+};
+
+export type NamedSvelteAgentProps = Omit<SveltePixelAgentProps, 'name'>;
+
+export declare const PixelAgent: Component<SveltePixelAgentProps>;
+${AGENT_ICONS.map((icon) => `export declare const ${icon.componentName}: Component<NamedSvelteAgentProps>;`).join('\n')}
+`;
+
+writeFileSync(resolve(svelteDist, 'index.js'), svelteIndexJs, 'utf8');
+writeFileSync(resolve(svelteDist, 'index.d.ts'), svelteIndexDts, 'utf8');
+
 console.log(`Built kibit (${AGENT_ICONS.length} dudes across ${AGENT_CATEGORIES.length} worlds) -> ${distDir}`);
