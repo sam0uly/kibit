@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" shape-rendering="crispEdges">
+  <style>
+    .b { fill: #181715; }
+    .e { fill: #f6f2e8; }
+    .bit { fill: #e54424; }
+    @media (prefers-color-scheme: dark) {
+      .b { fill: #f2ede2; }
+      .e { fill: #151412; }
+      .bit { fill: #f05230; }
+    }
+  </style>
+  <rect class="b" x="2" y="4" width="8" height="1" />
+  <rect class="b" x="1" y="5" width="9" height="2" />
+  <rect class="b" x="1" y="7" width="11" height="7" />
+  <rect class="b" x="2" y="14" width="10" height="1" />
+  <rect class="e" x="4" y="8" width="2" height="2" />
+  <rect class="e" x="8" y="8" width="2" height="2" />
+  <rect class="bit" x="12" y="1" width="3" height="3" />
+</svg>
