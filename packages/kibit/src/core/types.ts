@@ -36,7 +36,8 @@ export type AgentCategory =
   | 'sweet'
   | 'stationery'
   | 'birds'
-  | 'weather';
+  | 'weather'
+  | 'fantasy';
 
 export interface CategoryMeta {
   id: AgentCategory;
@@ -69,6 +70,7 @@ export const AGENT_CATEGORIES: readonly CategoryMeta[] = [
   { id: 'stationery', code: '21', label: 'Studio desk', subtitle: 'Art, paper & tools' },
   { id: 'birds', code: '22', label: 'Birds', subtitle: 'Feathered sky spirits' },
   { id: 'weather', code: '23', label: 'Sky & time', subtitle: 'Clouds, suns & forecast' },
+  { id: 'fantasy', code: '24', label: 'Mythic pets', subtitle: 'Fabled companions' },
 ] as const;
 
 export type AgentId = string;
