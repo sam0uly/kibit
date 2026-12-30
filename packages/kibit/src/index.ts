@@ -7,6 +7,7 @@ import {
 } from './core/index.js';
 
 export * from './core/index.js';
+export * from './elm/generator.js';
 
 export interface MountPixelAgentOptions extends AgentComponentProps {
   name: AgentId;

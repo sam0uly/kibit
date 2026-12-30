@@ -112,4 +112,6 @@ ${AGENT_ICONS.map((icon) => `export declare const ${icon.componentName}: Compone
 writeFileSync(resolve(svelteDist, 'index.js'), svelteIndexJs, 'utf8');
 writeFileSync(resolve(svelteDist, 'index.d.ts'), svelteIndexDts, 'utf8');
 
-console.log(`Built kibit (${AGENT_ICONS.length} dudes across ${AGENT_CATEGORIES.length} worlds) -> ${distDir}`);
+console.log(
+  `Built kibit (${AGENT_ICONS.length} dudes across ${AGENT_CATEGORIES.length} worlds, React/Vue/Svelte/Elm/Core/CSS) -> ${distDir}`
+);
