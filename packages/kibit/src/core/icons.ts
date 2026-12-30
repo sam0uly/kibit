@@ -18,6 +18,7 @@ import { SPORTS_PACK } from './packs/sports.js';
 import { SPOOKY_PACK } from './packs/spooky.js';
 import { MAGIC_PACK } from './packs/magic.js';
 import { PLANTS_PACK } from './packs/plants.js';
+import { SWEET_PACK } from './packs/sweet.js';
 
 const ALL_RAW_ICONS: readonly RawAgentIcon[] = [
   ...AGENTS_PACK,
@@ -38,7 +39,8 @@ const ALL_RAW_ICONS: readonly RawAgentIcon[] = [
   ...SPORTS_PACK,
   ...SPOOKY_PACK,
   ...MAGIC_PACK,
-  ...PLANTS_PACK
+  ...PLANTS_PACK,
+  ...SWEET_PACK
 ];
 
 export const AGENT_ICONS: readonly AgentIconData[] = ALL_RAW_ICONS.map((item, idx) => ({
