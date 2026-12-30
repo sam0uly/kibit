@@ -1,0 +1,109 @@
+# kibit
+
+> 725 hackable 16x16 pixel dudes across 37 worlds in 2d, 3d, and 32x32 micro-Bayer dither flavors — with live mouse eye-tracking, state animations, zero-dependency Web Audio SFX, and React, Vue 3, Svelte, Vanilla JS, and Elm support.
+
+## Install
+
+```bash
+bun add kibit
+```
+
+## Docs
+
+- [Full Catalog & Code Reference](https://kibitars.fly.dev/llms-full.txt): Complete API, framework examples, and every dude with import/usage code and 16x16 pixel grid.
+- [Interactive Studio](https://kibitars.fly.dev/): Browse, customize, and export all 725 dudes across 37 worlds.
+
+## Entry Points
+
+- `kibit` — Vanilla DOM (`mountAgent`, `createAgentElement`), SVG (`renderAgentSvg`), core engine (`computeAgentFrame`, `computeEyeOffset`, `resolvePalette`, `playAgentSound`), and catalog (`AGENT_ICONS`, `AGENT_CATEGORIES`, `getAgentIcon`, `getIconsByCategory`).
+- `kibit/core` — Core types, engine, sound, styles, and icon data.
+- `kibit/icons` — Icon catalog exports only.
+- `kibit/react` — `PixelAgent` plus all named React components (e.g. `import { Motchi, BitBot } from "kibit/react"`).
+- `kibit/vue` — `PixelAgent` plus all named Vue 3 components (e.g. `import { Motchi, BitBot } from "kibit/vue"`).
+- `kibit/svelte` — `PixelAgent` plus all named Svelte components (e.g. `import { Motchi, BitBot } from "kibit/svelte"`).
+- `kibit/elm` — `generateElmModule(icon, options)` standalone `.elm` source generator.
+- `kibit/styles.css` — Optional base stylesheet.
+
+## Quick Usage
+
+### React
+```tsx
+import { BitBot, Motchi } from 'kibit/react';
+
+<BitBot size={64} state="idle" flavor="2d" eyeTrack hoverEffect="hop" clickEffect="confetti" sound="blip" />
+<Motchi size={64} state="happy" flavor="2d" eyeTrack clickEffect="squash" sound="pop" />
+```
+
+### Vue 3
+```vue
+<script setup lang="ts">
+import { Motchi } from 'kibit/vue';
+</script>
+<template>
+  <Motchi :size="64" state="happy" flavor="2d" eye-track click-effect="squash" sound="pop" />
+</template>
+```
+
+### Svelte
+```svelte
+<script>
+  import { Motchi } from 'kibit/svelte';
+</script>
+<Motchi size={64} state="happy" flavor="2d" eyeTrack clickEffect="squash" sound="pop" />
+```
+
+### Vanilla JS / SVG
+```ts
+import { getAgentIcon, mountAgent, renderAgentSvg } from 'kibit';
+
+const handle = mountAgent(document.querySelector('#slot')!, 'motchi', { size: 64, flavor: '2d', eyeTrack: true });
+const svg = renderAgentSvg(getAgentIcon('motchi'), { size: 64, flavor: '2d' });
+```
+
+### Elm
+```ts
+import { getAgentIcon } from 'kibit/core';
+import { generateElmModule } from 'kibit/elm';
+
+const elmSource = generateElmModule(getAgentIcon('motchi'), { size: 64, flavor: '2d', eyeTrack: true, tailwind: true });
+```
+
+## Worlds (37)
+
+- **01 · Ai agents** (`agents`, 20 dudes) — Bots & autonomous cores — https://kibitars.fly.dev/?world=agents
+- **02 · Nature** (`nature`, 24 dudes) — Fauna, flora & critters — https://kibitars.fly.dev/?world=nature
+- **03 · Objects** (`objects`, 20 dudes) — Everyday artifacts alive — https://kibitars.fly.dev/?world=objects
+- **04 · Arcade** (`arcade`, 20 dudes) — Coin-op & cabinet legends — https://kibitars.fly.dev/?world=arcade
+- **05 · Retro rpg** (`rpg`, 20 dudes) — Dungeon & fantasy kin — https://kibitars.fly.dev/?world=rpg
+- **06 · Cosmos** (`cosmos`, 20 dudes) — Orbital & deep space — https://kibitars.fly.dev/?world=cosmos
+- **07 · Snacks** (`food`, 20 dudes) — Street food & savory bites — https://kibitars.fly.dev/?world=food
+- **08 · Yokai** (`yokai`, 20 dudes) — Myth & folklore spirits — https://kibitars.fly.dev/?world=yokai
+- **09 · Synth** (`music`, 20 dudes) — Audio, lo-fi & chiptune — https://kibitars.fly.dev/?world=music
+- **10 · Cyber** (`cyber`, 20 dudes) — Dev, kernel & hacker lore — https://kibitars.fly.dev/?world=cyber
+- **11 · Elements** (`elements`, 20 dudes) — Weather & micro-worlds — https://kibitars.fly.dev/?world=elements
+- **12 · Deep sea** (`ocean`, 20 dudes) — Reef & marine life — https://kibitars.fly.dev/?world=ocean
+- **13 · Bugs** (`bugs`, 20 dudes) — Insects & tiny crawlers — https://kibitars.fly.dev/?world=bugs
+- **14 · Dinosaurs** (`dinosaurs`, 20 dudes) — Prehistoric & fossils — https://kibitars.fly.dev/?world=dinosaurs
+- **15 · Machines** (`vehicles`, 20 dudes) — Tiny rides & vessels — https://kibitars.fly.dev/?world=vehicles
+- **16 · Play & toys** (`sports`, 20 dudes) — Board, sport & tabletop — https://kibitars.fly.dev/?world=sports
+- **17 · Spooky** (`spooky`, 20 dudes) — Cute midnight creeps — https://kibitars.fly.dev/?world=spooky
+- **18 · Alchemy** (`magic`, 20 dudes) — Relics, runes & charms — https://kibitars.fly.dev/?world=magic
+- **19 · Botanical** (`plants`, 20 dudes) — Terrarium & foliage — https://kibitars.fly.dev/?world=plants
+- **20 · Cafe & sweets** (`sweet`, 20 dudes) — Pastries, drinks & treats — https://kibitars.fly.dev/?world=sweet
+- **21 · Studio desk** (`stationery`, 20 dudes) — Art, paper & tools — https://kibitars.fly.dev/?world=stationery
+- **22 · Birds** (`birds`, 20 dudes) — Feathered sky spirits — https://kibitars.fly.dev/?world=birds
+- **23 · Sky & time** (`weather`, 20 dudes) — Clouds, suns & forecast — https://kibitars.fly.dev/?world=weather
+- **24 · Mythic pets** (`fantasy`, 20 dudes) — Fabled companions — https://kibitars.fly.dev/?world=fantasy
+- **25 · Retro tech** (`retro`, 20 dudes) — Pocket gadgets & media — https://kibitars.fly.dev/?world=retro
+- **26 · Cozy home** (`cozy`, 20 dudes) — Warm household buddies — https://kibitars.fly.dev/?world=cozy
+- **27 · Wild beasts** (`mammals`, 20 dudes) — Savanna, forest & tundra kin — https://kibitars.fly.dev/?world=mammals
+- **28 · Night street** (`street`, 20 dudes) — Neon signs & city corners — https://kibitars.fly.dev/?world=street
+- **29 · Lab & atoms** (`science`, 20 dudes) — Optics, flasks & physics — https://kibitars.fly.dev/?world=science
+- **30 · High seas** (`pirates`, 20 dudes) — Treasure, ships & compasses — https://kibitars.fly.dev/?world=pirates
+- **31 · Makers & tools** (`crafts`, 20 dudes) — Workshop, craft & studio gear — https://kibitars.fly.dev/?world=crafts
+- **32 · Desert & dunes** (`desert`, 20 dudes) — Sandstone, oasis & relics — https://kibitars.fly.dev/?world=desert
+- **33 · Dojo & zen** (`dojo`, 20 dudes) — Shogun steel, fans & shrines — https://kibitars.fly.dev/?world=dojo
+- **34 · Circus & fair** (`carnival`, 20 dudes) — Midway tents, rides & prizes — https://kibitars.fly.dev/?world=carnival
+- **35 · Frost & tundra** (`arctic`, 20 dudes) — Glaciers, huskies & snow lodges — https://kibitars.fly.dev/?world=arctic
+- **36 · Film & stage** (`cinema`, 20 dudes) — 35mm reels, marquees & spotlight — https://kibitars.fly.dev/?world=cinema
+- **37 · Charm** (`charm`, 1 dudes) — Sweet companions & pixel affection — https://kibitars.fly.dev/?world=charm
