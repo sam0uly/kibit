@@ -1,182 +1,155 @@
-import {
-  computeAgentFrame,
-  resolvePalette,
-  type AgentIconData,
-  type AgentPalette,
-  type AgentState,
-  type ClickEffect,
-  type HoverEffect,
-  type PixelFlavor,
-  type PixelOverrideMap,
-  type SoundEffect
-} from '../core/index.js';
-
+import { computeAgentFrame, resolvePalette, type AgentIconData, type AgentPalette, type AgentState, type ClickEffect, type HoverEffect, type PixelFlavor, type PixelOverrideMap, type SoundEffect } from '../core/index.js';
 export interface ElmGeneratorConfig {
-  size: number;
-  state: AgentState;
-  colors: Partial<AgentPalette>;
-  flavor?: PixelFlavor;
-  flat?: boolean;
-  pixelRadius: number;
-  pixelGap: number;
-  eyeTrack: boolean;
-  hoverEffect: HoverEffect;
-  clickEffect: ClickEffect;
-  sound?: SoundEffect;
-  speed: number;
-  interactivePixels: boolean;
-  tailwind: boolean;
-  pixelOverrides?: PixelOverrideMap;
+    size: number;
+    state: AgentState;
+    colors: Partial<AgentPalette>;
+    flavor?: PixelFlavor;
+    flat?: boolean;
+    pixelRadius: number;
+    pixelGap: number;
+    eyeTrack: boolean;
+    hoverEffect: HoverEffect;
+    clickEffect: ClickEffect;
+    sound?: SoundEffect;
+    speed: number;
+    interactivePixels: boolean;
+    tailwind: boolean;
+    pixelOverrides?: PixelOverrideMap;
 }
-
 function toElmState(state: AgentState): string {
-  switch (state) {
-    case 'idle':
-      return 'Idle';
-    case 'thinking':
-      return 'Thinking';
-    case 'speaking':
-      return 'Speaking';
-    case 'happy':
-      return 'Happy';
-    case 'sleep':
-      return 'Sleep';
-    case 'alert':
-      return 'Alert';
-  }
+    switch (state) {
+        case 'idle':
+            return 'Idle';
+        case 'thinking':
+            return 'Thinking';
+        case 'speaking':
+            return 'Speaking';
+        case 'happy':
+            return 'Happy';
+        case 'sleep':
+            return 'Sleep';
+        case 'alert':
+            return 'Alert';
+    }
 }
-
 function toElmFlavor(flavor: PixelFlavor): string {
-  switch (flavor) {
-    case '2d':
-      return 'Flat2D';
-    case '3d':
-      return 'Shaded3D';
-    case 'dither':
-      return 'Dither';
-  }
+    switch (flavor) {
+        case '2d':
+            return 'Flat2D';
+        case '3d':
+            return 'Shaded3D';
+        case 'dither':
+            return 'Dither';
+    }
 }
-
 function toElmHover(effect: HoverEffect): string {
-  switch (effect) {
-    case 'none':
-      return 'NoHover';
-    case 'hop':
-    case 'bounce':
-      return 'Hop';
-    case 'float':
-    case 'ripple':
-      return 'Float';
-    case 'wiggle':
-    case 'glitch':
-      return 'Wiggle';
-    case 'pulse':
-      return 'Pulse';
-    case 'wave':
-    case 'scatter':
-      return 'Wave';
-    case 'peek':
-      return 'Peek';
-    case 'shiver':
-      return 'Shiver';
-  }
+    switch (effect) {
+        case 'none':
+            return 'NoHover';
+        case 'hop':
+        case 'bounce':
+            return 'Hop';
+        case 'float':
+        case 'ripple':
+            return 'Float';
+        case 'wiggle':
+        case 'glitch':
+            return 'Wiggle';
+        case 'pulse':
+            return 'Pulse';
+        case 'wave':
+        case 'scatter':
+            return 'Wave';
+        case 'peek':
+            return 'Peek';
+        case 'shiver':
+            return 'Shiver';
+    }
 }
-
 function toElmClick(effect: ClickEffect): string {
-  switch (effect) {
-    case 'none':
-      return 'NoClick';
-    case 'jump':
-      return 'Jump';
-    case 'wink':
-      return 'Wink';
-    case 'confetti':
-    case 'burst':
-      return 'Confetti';
-    case 'spin':
-      return 'Spin';
-    case 'squash':
-      return 'Squash';
-    case 'nod':
-      return 'Nod';
-    case 'spark':
-    case 'scramble':
-      return 'Spark';
-    case 'blush':
-      return 'Blush';
-  }
+    switch (effect) {
+        case 'none':
+            return 'NoClick';
+        case 'jump':
+            return 'Jump';
+        case 'wink':
+            return 'Wink';
+        case 'confetti':
+        case 'burst':
+            return 'Confetti';
+        case 'spin':
+            return 'Spin';
+        case 'squash':
+            return 'Squash';
+        case 'nod':
+            return 'Nod';
+        case 'spark':
+        case 'scramble':
+            return 'Spark';
+        case 'blush':
+            return 'Blush';
+    }
 }
-
 function toElmSound(sound: SoundEffect | undefined): string {
-  switch (sound ?? 'none') {
-    case 'none':
-      return 'NoSound';
-    case 'blip':
-      return 'Blip';
-    case 'pop':
-      return 'Pop';
-    case 'chime':
-      return 'Chime';
-    case 'coin':
-      return 'Coin';
-    case 'synth':
-      return 'Synth';
-  }
+    switch (sound ?? 'none') {
+        case 'none':
+            return 'NoSound';
+        case 'blip':
+            return 'Blip';
+        case 'pop':
+            return 'Pop';
+        case 'chime':
+            return 'Chime';
+        case 'coin':
+            return 'Coin';
+        case 'synth':
+            return 'Synth';
+    }
 }
-
-export function generateElmModule(
-  icon: AgentIconData,
-  config: ElmGeneratorConfig
-): string {
-  const flavor: PixelFlavor = config.flavor ?? (config.flat ? '2d' : '3d');
-  const palette = resolvePalette(icon.defaultColors, config.colors, false);
-  const basePixels = computeAgentFrame(icon, {
-    size: config.size,
-    state: 'idle',
-    colors: palette,
-    flavor: '3d',
-    pixelRadius: 0,
-    pixelGap: 0,
-    eyeTrack: false,
-    pixelOverrides: config.pixelOverrides,
-    time: 0
-  });
-
-  const pixelTuples = basePixels
-    .map((p) => `    { x = ${p.x}, y = ${p.y}, layer = "${p.layer}" }`)
-    .join('\n    , ');
-
-  const hoverTwClass =
-    config.hoverEffect === 'hop' || config.hoverEffect === 'bounce' || config.hoverEffect === 'peek'
-      ? 'hover:-translate-y-1'
-      : config.hoverEffect === 'wiggle' || config.hoverEffect === 'glitch'
-        ? 'hover:-rotate-3'
-        : config.hoverEffect === 'pulse' || config.hoverEffect === 'wave' || config.hoverEffect === 'float'
-          ? 'hover:scale-105'
-          : '';
-
-  const hoverCssTransform =
-    config.hoverEffect === 'hop' || config.hoverEffect === 'bounce' || config.hoverEffect === 'peek'
-      ? '"translateY(-4px)"'
-      : config.hoverEffect === 'wiggle' || config.hoverEffect === 'glitch'
-        ? '"rotate(-4deg)"'
-        : config.hoverEffect === 'pulse' || config.hoverEffect === 'wave' || config.hoverEffect === 'float'
-          ? '"scale(1.05)"'
-          : '"none"';
-
-  const wrapperAttrs = config.tailwind
-    ? `        [ HtmlAttr.class "${[
-        'inline-flex items-center justify-center select-none transition-transform duration-150',
-        hoverTwClass,
-        config.clickEffect !== 'none' ? 'cursor-pointer active:scale-95' : ''
-      ]
-        .filter(Boolean)
-        .join(' ')}"
+export function generateElmModule(icon: AgentIconData, config: ElmGeneratorConfig): string {
+    const flavor: PixelFlavor = config.flavor ?? (config.flat ? '2d' : '3d');
+    const palette = resolvePalette(icon.defaultColors, config.colors, false);
+    const basePixels = computeAgentFrame(icon, {
+        size: config.size,
+        state: 'idle',
+        colors: palette,
+        flavor: '3d',
+        pixelRadius: 0,
+        pixelGap: 0,
+        eyeTrack: false,
+        pixelOverrides: config.pixelOverrides,
+        time: 0
+    });
+    const pixelTuples = basePixels
+        .map((p) => `    { x = ${p.x}, y = ${p.y}, layer = "${p.layer}" }`)
+        .join('\n    , ');
+    const hoverTwClass = config.hoverEffect === 'hop' || config.hoverEffect === 'bounce' || config.hoverEffect === 'peek'
+        ? 'hover:-translate-y-1'
+        : config.hoverEffect === 'wiggle' || config.hoverEffect === 'glitch'
+            ? 'hover:-rotate-3'
+            : config.hoverEffect === 'pulse' || config.hoverEffect === 'wave' || config.hoverEffect === 'float'
+                ? 'hover:scale-105'
+                : '';
+    const hoverCssTransform = config.hoverEffect === 'hop' || config.hoverEffect === 'bounce' || config.hoverEffect === 'peek'
+        ? '"translateY(-4px)"'
+        : config.hoverEffect === 'wiggle' || config.hoverEffect === 'glitch'
+            ? '"rotate(-4deg)"'
+            : config.hoverEffect === 'pulse' || config.hoverEffect === 'wave' || config.hoverEffect === 'float'
+                ? '"scale(1.05)"'
+                : '"none"';
+    const wrapperAttrs = config.tailwind
+        ? `        [ HtmlAttr.class "${[
+            'inline-flex items-center justify-center select-none transition-transform duration-150',
+            hoverTwClass,
+            config.clickEffect !== 'none' ? 'cursor-pointer active:scale-95' : ''
+        ]
+            .filter(Boolean)
+            .join(' ')}"
         , HtmlEvents.onMouseEnter (toMsg MouseEntered)
         , HtmlEvents.onMouseLeave (toMsg MouseLeft)
         , HtmlEvents.onClick (toMsg AgentClicked)
         ]`
-    : `        [ HtmlAttr.style "display" "inline-flex"
+        : `        [ HtmlAttr.style "display" "inline-flex"
         , HtmlAttr.style "align-items" "center"
         , HtmlAttr.style "justify-content" "center"
         , HtmlAttr.style "user-select" "none"
@@ -193,15 +166,13 @@ export function generateElmModule(
         , HtmlEvents.onMouseLeave (toMsg MouseLeft)
         , HtmlEvents.onClick (toMsg AgentClicked)
         ]`;
-
-  const pixelEventsBlock = config.interactivePixels
-    ? `
+    const pixelEventsBlock = config.interactivePixels
+        ? `
                 ++ [ SvgEvents.onClick (toMsg (PixelClicked px.x px.y px.layer))
                    , SvgEvents.onMouseOver (toMsg (PixelHovered px.x px.y px.layer))
                    ]`
-    : '';
-
-  return `module Kibit.${icon.componentName} exposing
+        : '';
+    return `module Kibit.${icon.componentName} exposing
     ( Config
     , Model
     , Msg(..)

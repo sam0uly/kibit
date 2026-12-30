@@ -1,172 +1,151 @@
-import {
-  computeAgentFrame,
-  resolvePalette,
-  shadeColor,
-  type AgentIconData,
-  type AgentPalette,
-  type AgentState,
-  type ClickEffect,
-  type HoverEffect,
-  type PixelFlavor,
-  type PixelOverrideMap,
-  type SoundEffect
-} from 'kibit/core';
+import { computeAgentFrame, resolvePalette, shadeColor, type AgentIconData, type AgentPalette, type AgentState, type ClickEffect, type HoverEffect, type PixelFlavor, type PixelOverrideMap, type SoundEffect } from 'kibit/core';
 import { generateElmModule } from 'kibit/elm';
-
 export type FrameworkId = 'react' | 'vue' | 'svelte' | 'elm';
 export type CodeMode = 'bun' | 'source';
-
 export interface InspectorSettings {
-  size: number;
-  state: AgentState;
-  flavor: PixelFlavor;
-  colors: AgentPalette;
-  pixelGap: number;
-  eyeTrack: boolean;
-  hoverEffect: HoverEffect;
-  clickEffect: ClickEffect;
-  sound: SoundEffect;
-  speed: number;
-  interactivePixels: boolean;
-  pixelOverrides: PixelOverrideMap;
+    size: number;
+    state: AgentState;
+    flavor: PixelFlavor;
+    colors: AgentPalette;
+    pixelGap: number;
+    eyeTrack: boolean;
+    hoverEffect: HoverEffect;
+    clickEffect: ClickEffect;
+    sound: SoundEffect;
+    speed: number;
+    interactivePixels: boolean;
+    pixelOverrides: PixelOverrideMap;
 }
-
 export interface GeneratedCodeResult {
-  filename: string;
-  language: 'tsx' | 'vue' | 'svelte' | 'elm';
-  code: string;
-  installCmd: string | null;
-  lineCount: number;
+    filename: string;
+    language: 'tsx' | 'vue' | 'svelte' | 'elm';
+    code: string;
+    installCmd: string | null;
+    lineCount: number;
 }
-
 function normalizeHover(h: HoverEffect): HoverEffect {
-  if (h === 'bounce') return 'hop';
-  if (h === 'ripple') return 'float';
-  if (h === 'scatter') return 'wave';
-  if (h === 'glitch') return 'wiggle';
-  return h;
+    if (h === 'bounce')
+        return 'hop';
+    if (h === 'ripple')
+        return 'float';
+    if (h === 'scatter')
+        return 'wave';
+    if (h === 'glitch')
+        return 'wiggle';
+    return h;
 }
-
 function normalizeClick(c: ClickEffect): ClickEffect {
-  if (c === 'burst') return 'confetti';
-  if (c === 'scramble') return 'spark';
-  return c;
+    if (c === 'burst')
+        return 'confetti';
+    if (c === 'scramble')
+        return 'spark';
+    return c;
 }
-
-export function createDefaultSettings(
-  icon: AgentIconData,
-  initialState: AgentState,
-  initialFlavor: PixelFlavor
-): InspectorSettings {
-  return {
-    size: 80,
-    state: initialState,
-    flavor: initialFlavor,
-    colors: { ...icon.defaultColors },
-    pixelGap: 0,
-    eyeTrack: true,
-    hoverEffect: normalizeHover(icon.defaultHover),
-    clickEffect: normalizeClick(icon.defaultClick),
-    sound: icon.defaultSound ?? 'blip',
-    speed: 1,
-    interactivePixels: true,
-    pixelOverrides: {}
-  };
+export function createDefaultSettings(icon: AgentIconData, initialState: AgentState, initialFlavor: PixelFlavor): InspectorSettings {
+    return {
+        size: 80,
+        state: initialState,
+        flavor: initialFlavor,
+        colors: { ...icon.defaultColors },
+        pixelGap: 0,
+        eyeTrack: true,
+        hoverEffect: normalizeHover(icon.defaultHover),
+        clickEffect: normalizeClick(icon.defaultClick),
+        sound: icon.defaultSound ?? 'blip',
+        speed: 1,
+        interactivePixels: true,
+        pixelOverrides: {}
+    };
 }
-
 function getTailwindWrapperClasses(s: InspectorSettings): string {
-  const classes = [
-    'inline-flex items-center justify-center select-none transition-transform duration-150'
-  ];
-  if (s.hoverEffect === 'hop' || s.hoverEffect === 'peek') classes.push('hover:-translate-y-1');
-  else if (s.hoverEffect === 'wiggle' || s.hoverEffect === 'shiver') classes.push('hover:-rotate-3');
-  else if (s.hoverEffect === 'float' || s.hoverEffect === 'pulse' || s.hoverEffect === 'wave')
-    classes.push('hover:scale-105');
-
-  if (s.clickEffect !== 'none' || s.interactivePixels) {
-    classes.push('cursor-pointer active:scale-95');
-  }
-  return classes.join(' ');
+    const classes = [
+        'inline-flex items-center justify-center select-none transition-transform duration-150'
+    ];
+    if (s.hoverEffect === 'hop' || s.hoverEffect === 'peek')
+        classes.push('hover:-translate-y-1');
+    else if (s.hoverEffect === 'wiggle' || s.hoverEffect === 'shiver')
+        classes.push('hover:-rotate-3');
+    else if (s.hoverEffect === 'float' || s.hoverEffect === 'pulse' || s.hoverEffect === 'wave')
+        classes.push('hover:scale-105');
+    if (s.clickEffect !== 'none' || s.interactivePixels) {
+        classes.push('cursor-pointer active:scale-95');
+    }
+    return classes.join(' ');
 }
-
 function hasColorDiff(icon: AgentIconData, colors: AgentPalette): boolean {
-  return (
-    colors.primary.toLowerCase() !== icon.defaultColors.primary.toLowerCase() ||
-    colors.accent.toLowerCase() !== icon.defaultColors.accent.toLowerCase() ||
-    colors.eye.toLowerCase() !== icon.defaultColors.eye.toLowerCase() ||
-    colors.screen.toLowerCase() !== icon.defaultColors.screen.toLowerCase()
-  );
+    return (colors.primary.toLowerCase() !== icon.defaultColors.primary.toLowerCase() ||
+        colors.accent.toLowerCase() !== icon.defaultColors.accent.toLowerCase() ||
+        colors.eye.toLowerCase() !== icon.defaultColors.eye.toLowerCase() ||
+        colors.screen.toLowerCase() !== icon.defaultColors.screen.toLowerCase());
 }
-
 function formatOverridesObj(overrides: PixelOverrideMap): string | null {
-  const entries = Object.entries(overrides);
-  if (entries.length === 0) return null;
-  return `{ ${entries.map(([k, v]) => `'${k}': ${v === null ? 'null' : `'${v}'`}`).join(', ')} }`;
+    const entries = Object.entries(overrides);
+    if (entries.length === 0)
+        return null;
+    return `{ ${entries.map(([k, v]) => `'${k}': ${v === null ? 'null' : `'${v}'`}`).join(', ')} }`;
 }
-
 function compactPixelList(icon: AgentIconData, s: InspectorSettings) {
-  const palette = resolvePalette(icon.defaultColors, s.colors, false);
-  const deepShade = shadeColor(palette.primary, -0.44);
-  const screenTint = shadeColor(palette.screen, 0.16);
-  const frame = computeAgentFrame(icon, {
-    size: s.size,
-    state: 'idle',
-    colors: s.colors,
-    flavor: '3d',
-    pixelRadius: 0,
-    pixelGap: 0,
-    eyeTrack: false,
-    pixelOverrides: s.pixelOverrides,
-    time: 0
-  });
-  return {
-    palette,
-    deepShade,
-    screenTint,
-    pixels: frame.map((p) => ({ x: p.x, y: p.y, layer: p.layer, fill: p.fill }))
-  };
+    const palette = resolvePalette(icon.defaultColors, s.colors, false);
+    const deepShade = shadeColor(palette.primary, -0.44);
+    const screenTint = shadeColor(palette.screen, 0.16);
+    const frame = computeAgentFrame(icon, {
+        size: s.size,
+        state: 'idle',
+        colors: s.colors,
+        flavor: '3d',
+        pixelRadius: 0,
+        pixelGap: 0,
+        eyeTrack: false,
+        pixelOverrides: s.pixelOverrides,
+        time: 0
+    });
+    return {
+        palette,
+        deepShade,
+        screenTint,
+        pixels: frame.map((p) => ({ x: p.x, y: p.y, layer: p.layer, fill: p.fill }))
+    };
 }
-
 function generateReactPackage(icon: AgentIconData, s: InspectorSettings, tailwind: boolean): string {
-  const props: string[] = [];
-  props.push(`      size={${s.size}}`);
-  props.push(`      state="${s.state}"`);
-  if (s.flavor !== '3d') props.push(`      flavor="${s.flavor}"`);
-  if (hasColorDiff(icon, s.colors)) {
-    props.push(
-      `      colors={{ primary: '${s.colors.primary}', accent: '${s.colors.accent}', eye: '${s.colors.eye}', screen: '${s.colors.screen}' }}`
-    );
-  }
-  if (s.pixelGap > 0) props.push(`      pixelGap={${s.pixelGap}}`);
-  props.push(s.eyeTrack ? `      eyeTrack` : `      eyeTrack={false}`);
-  if (s.hoverEffect !== 'none') props.push(`      hoverEffect="${s.hoverEffect}"`);
-  if (s.clickEffect !== 'none') props.push(`      clickEffect="${s.clickEffect}"`);
-  if (s.sound !== 'none') props.push(`      sound="${s.sound}"`);
-  if (s.speed !== 1) props.push(`      speed={${s.speed}}`);
-
-  const overridesStr = formatOverridesObj(s.pixelOverrides);
-  if (overridesStr) {
-    props.push(`      pixelOverrides={${overridesStr}}`);
-  }
-
-  if (tailwind) {
-    props.push(`      className="${getTailwindWrapperClasses(s)}"`);
-  } else {
-    props.push(`      className="kibit-avatar"`);
-  }
-
-  if (s.interactivePixels) {
-    props.push(`      onPixelEnter={(px) => console.log('hover', px.x, px.y, px.layer)}`);
-    props.push(`      onPixelClick={(px) => console.log('click', px.x, px.y, px.layer)}`);
-  }
-
-  const cssImport = tailwind ? '' : `import 'kibit/styles.css';\n`;
-  const plainCssNote = tailwind
-    ? ''
-    : `
+    const props: string[] = [];
+    props.push(`      size={${s.size}}`);
+    props.push(`      state="${s.state}"`);
+    if (s.flavor !== '3d')
+        props.push(`      flavor="${s.flavor}"`);
+    if (hasColorDiff(icon, s.colors)) {
+        props.push(`      colors={{ primary: '${s.colors.primary}', accent: '${s.colors.accent}', eye: '${s.colors.eye}', screen: '${s.colors.screen}' }}`);
+    }
+    if (s.pixelGap > 0)
+        props.push(`      pixelGap={${s.pixelGap}}`);
+    props.push(s.eyeTrack ? `      eyeTrack` : `      eyeTrack={false}`);
+    if (s.hoverEffect !== 'none')
+        props.push(`      hoverEffect="${s.hoverEffect}"`);
+    if (s.clickEffect !== 'none')
+        props.push(`      clickEffect="${s.clickEffect}"`);
+    if (s.sound !== 'none')
+        props.push(`      sound="${s.sound}"`);
+    if (s.speed !== 1)
+        props.push(`      speed={${s.speed}}`);
+    const overridesStr = formatOverridesObj(s.pixelOverrides);
+    if (overridesStr) {
+        props.push(`      pixelOverrides={${overridesStr}}`);
+    }
+    if (tailwind) {
+        props.push(`      className="${getTailwindWrapperClasses(s)}"`);
+    }
+    else {
+        props.push(`      className="kibit-avatar"`);
+    }
+    if (s.interactivePixels) {
+        props.push(`      onPixelEnter={(px) => console.log('hover', px.x, px.y, px.layer)}`);
+        props.push(`      onPixelClick={(px) => console.log('click', px.x, px.y, px.layer)}`);
+    }
+    const cssImport = tailwind ? '' : `import 'kibit/styles.css';\n`;
+    const plainCssNote = tailwind
+        ? ''
+        : `
 `;
-
-  return `import { ${icon.componentName} } from 'kibit/react';
+    return `import { ${icon.componentName} } from 'kibit/react';
 ${cssImport}
 export function AgentAvatar() {
   return (
@@ -177,18 +156,15 @@ ${props.join('\n')}
 }${plainCssNote}
 `;
 }
-
 function generateReactSource(icon: AgentIconData, s: InspectorSettings, tailwind: boolean): string {
-  const { palette, deepShade, screenTint, pixels } = compactPixelList(icon, s);
-  const twClasses = getTailwindWrapperClasses(s);
-
-  const pixelLines = pixels
-    .map((p) => `  [${p.x}, ${p.y}, '${p.layer}', '${p.fill}']`)
-    .join(',\n');
-
-  const wrapperProps = tailwind
-    ? `className="${twClasses}"`
-    : `style={{
+    const { palette, deepShade, screenTint, pixels } = compactPixelList(icon, s);
+    const twClasses = getTailwindWrapperClasses(s);
+    const pixelLines = pixels
+        .map((p) => `  [${p.x}, ${p.y}, '${p.layer}', '${p.fill}']`)
+        .join(',\n');
+    const wrapperProps = tailwind
+        ? `className="${twClasses}"`
+        : `style={{
         display: 'inline-flex',
         alignItems: 'center',
         justifyContent: 'center',
@@ -196,18 +172,15 @@ function generateReactSource(icon: AgentIconData, s: InspectorSettings, tailwind
         userSelect: 'none',
         cursor: '${s.clickEffect !== 'none' || s.interactivePixels ? 'pointer' : 'default'}',
         transition: 'transform 140ms steps(4)',
-        transform: hovered ? '${
-          s.hoverEffect === 'bounce'
+        transform: hovered ? '${s.hoverEffect === 'bounce'
             ? 'translateY(-4px)'
             : s.hoverEffect === 'glitch'
-              ? 'skewX(3deg)'
-              : s.hoverEffect === 'scatter' || s.hoverEffect === 'ripple'
-                ? 'scale(1.05)'
-                : 'none'
-        }' : 'none'
+                ? 'skewX(3deg)'
+                : s.hoverEffect === 'scatter' || s.hoverEffect === 'ripple'
+                    ? 'scale(1.05)'
+                    : 'none'}' : 'none'
       }}`;
-
-  return `import React, { useEffect, useRef, useState } from 'react';
+    return `import React, { useEffect, useRef, useState } from 'react';
 
 export interface PixelHit {
   x: number;
@@ -318,13 +291,11 @@ export const ${icon.componentName}: React.FC<${icon.componentName}Props> = ({
                 y={by}
                 width={cell}
                 height={cell}
-                fill={fill}${
-                  s.interactivePixels
-                    ? `
+                fill={fill}${s.interactivePixels
+        ? `
                 onMouseEnter={() => onPixelEnter?.({ x, y, layer, color: fill })}
                 onClick={() => onPixelClick?.({ x, y, layer, color: fill })}`
-                    : ''
-                }
+        : ''}
               />
               {dot ? (
                 <rect
@@ -344,38 +315,37 @@ export const ${icon.componentName}: React.FC<${icon.componentName}Props> = ({
 };
 `;
 }
-
 function generateVuePackage(icon: AgentIconData, s: InspectorSettings, tailwind: boolean): string {
-  const attrs: string[] = [];
-  attrs.push(`    :size="${s.size}"`);
-  attrs.push(`    state="${s.state}"`);
-  if (s.flavor !== '3d') attrs.push(`    flavor="${s.flavor}"`);
-  if (hasColorDiff(icon, s.colors)) {
-    attrs.push(
-      `    :colors="{ primary: '${s.colors.primary}', accent: '${s.colors.accent}', eye: '${s.colors.eye}', screen: '${s.colors.screen}' }"`
-    );
-  }
-  if (s.pixelGap > 0) attrs.push(`    :pixel-gap="${s.pixelGap}"`);
-  attrs.push(`    :eye-track="${s.eyeTrack}"`);
-  if (s.hoverEffect !== 'none') attrs.push(`    hover-effect="${s.hoverEffect}"`);
-  if (s.clickEffect !== 'none') attrs.push(`    click-effect="${s.clickEffect}"`);
-  if (s.sound !== 'none') attrs.push(`    sound="${s.sound}"`);
-  if (s.speed !== 1) attrs.push(`    :speed="${s.speed}"`);
-
-  const overridesStr = formatOverridesObj(s.pixelOverrides);
-  if (overridesStr) {
-    attrs.push(`    :pixel-overrides="${overridesStr}"`);
-  }
-
-  attrs.push(tailwind ? `    class="${getTailwindWrapperClasses(s)}"` : `    class="kibit-avatar"`);
-
-  if (s.interactivePixels) {
-    attrs.push(`    @pixel-enter="onPixelEnter"`);
-    attrs.push(`    @pixel-click="onPixelClick"`);
-  }
-
-  const handlers = s.interactivePixels
-    ? `
+    const attrs: string[] = [];
+    attrs.push(`    :size="${s.size}"`);
+    attrs.push(`    state="${s.state}"`);
+    if (s.flavor !== '3d')
+        attrs.push(`    flavor="${s.flavor}"`);
+    if (hasColorDiff(icon, s.colors)) {
+        attrs.push(`    :colors="{ primary: '${s.colors.primary}', accent: '${s.colors.accent}', eye: '${s.colors.eye}', screen: '${s.colors.screen}' }"`);
+    }
+    if (s.pixelGap > 0)
+        attrs.push(`    :pixel-gap="${s.pixelGap}"`);
+    attrs.push(`    :eye-track="${s.eyeTrack}"`);
+    if (s.hoverEffect !== 'none')
+        attrs.push(`    hover-effect="${s.hoverEffect}"`);
+    if (s.clickEffect !== 'none')
+        attrs.push(`    click-effect="${s.clickEffect}"`);
+    if (s.sound !== 'none')
+        attrs.push(`    sound="${s.sound}"`);
+    if (s.speed !== 1)
+        attrs.push(`    :speed="${s.speed}"`);
+    const overridesStr = formatOverridesObj(s.pixelOverrides);
+    if (overridesStr) {
+        attrs.push(`    :pixel-overrides="${overridesStr}"`);
+    }
+    attrs.push(tailwind ? `    class="${getTailwindWrapperClasses(s)}"` : `    class="kibit-avatar"`);
+    if (s.interactivePixels) {
+        attrs.push(`    @pixel-enter="onPixelEnter"`);
+        attrs.push(`    @pixel-click="onPixelClick"`);
+    }
+    const handlers = s.interactivePixels
+        ? `
 function onPixelEnter(px: PixelEvent) {
   console.log('hover', px.x, px.y, px.layer);
 }
@@ -383,11 +353,10 @@ function onPixelEnter(px: PixelEvent) {
 function onPixelClick(px: PixelEvent) {
   console.log('click', px.x, px.y, px.layer);
 }`
-    : '';
-
-  const styleBlock = tailwind
-    ? ''
-    : `
+        : '';
+    const styleBlock = tailwind
+        ? ''
+        : `
 <style scoped>
 .kibit-avatar {
   display: inline-flex;
@@ -396,11 +365,8 @@ function onPixelClick(px: PixelEvent) {
 }
 .kibit-avatar:hover { transform: translateY(-4px); }
 </style>`;
-
-  return `<script setup lang="ts">
-import { ${icon.componentName}${s.interactivePixels ? ', type PixelEvent' : ''} } from 'kibit/vue';${
-    tailwind ? '' : "\nimport 'kibit/styles.css';"
-  }${handlers}
+    return `<script setup lang="ts">
+import { ${icon.componentName}${s.interactivePixels ? ', type PixelEvent' : ''} } from 'kibit/vue';${tailwind ? '' : "\nimport 'kibit/styles.css';"}${handlers}
 </script>
 
 <template>
@@ -410,17 +376,15 @@ ${attrs.join('\n')}
 </template>${styleBlock}
 `;
 }
-
 function generateVueSource(icon: AgentIconData, s: InspectorSettings, tailwind: boolean): string {
-  const { palette, deepShade, screenTint, pixels } = compactPixelList(icon, s);
-  const pixelLines = pixels
-    .map((p) => `  { x: ${p.x}, y: ${p.y}, layer: '${p.layer}', fill: '${p.fill}' }`)
-    .join(',\n');
-
-  const wrapperClass = tailwind ? getTailwindWrapperClasses(s) : 'kibit-root';
-  const styleBlock = tailwind
-    ? ''
-    : `
+    const { palette, deepShade, screenTint, pixels } = compactPixelList(icon, s);
+    const pixelLines = pixels
+        .map((p) => `  { x: ${p.x}, y: ${p.y}, layer: '${p.layer}', fill: '${p.fill}' }`)
+        .join(',\n');
+    const wrapperClass = tailwind ? getTailwindWrapperClasses(s) : 'kibit-root';
+    const styleBlock = tailwind
+        ? ''
+        : `
 <style scoped>
 .kibit-root {
   display: inline-flex;
@@ -432,19 +396,16 @@ function generateVueSource(icon: AgentIconData, s: InspectorSettings, tailwind: 
   transition: transform 140ms steps(4);
 }
 .kibit-root:hover {
-  transform: ${
-    s.hoverEffect === 'bounce'
-      ? 'translateY(-4px)'
-      : s.hoverEffect === 'glitch'
-        ? 'skewX(3deg)'
-        : s.hoverEffect === 'scatter' || s.hoverEffect === 'ripple'
-          ? 'scale(1.05)'
-          : 'none'
-  };
+  transform: ${s.hoverEffect === 'bounce'
+            ? 'translateY(-4px)'
+            : s.hoverEffect === 'glitch'
+                ? 'skewX(3deg)'
+                : s.hoverEffect === 'scatter' || s.hoverEffect === 'ripple'
+                    ? 'scale(1.05)'
+                    : 'none'};
 }
 </style>`;
-
-  return `<script setup lang="ts">
+    return `<script setup lang="ts">
 import { computed, onBeforeUnmount, onMounted, ref } from 'vue';
 
 const props = withDefaults(
@@ -540,13 +501,11 @@ onBeforeUnmount(() => window.removeEventListener('pointermove', onPointerMove));
           :y="px.y + pad + (px.layer === 'eye' && props.eyeTrack ? eye.y : burst && '${s.clickEffect}' === 'jump' ? -1.1 : 0)"
           :width="cell"
           :height="cell"
-          :fill="pixelFill(px)"${
-            s.interactivePixels
-              ? `
+          :fill="pixelFill(px)"${s.interactivePixels
+        ? `
           @mouseenter="emit('pixel-enter', { x: px.x, y: px.y, layer: px.layer, color: pixelFill(px) })"
           @click="emit('pixel-click', { x: px.x, y: px.y, layer: px.layer, color: pixelFill(px) })"`
-              : ''
-          }
+        : ''}
         />
         <rect
           v-if="microDot(px)"
@@ -562,39 +521,38 @@ onBeforeUnmount(() => window.removeEventListener('pointermove', onPointerMove));
 </template>${styleBlock}
 `;
 }
-
 function generateSveltePackage(icon: AgentIconData, s: InspectorSettings, tailwind: boolean): string {
-  const props: string[] = [];
-  props.push(`  size={${s.size}}`);
-  props.push(`  state="${s.state}"`);
-  if (s.flavor !== '3d') props.push(`  flavor="${s.flavor}"`);
-  if (hasColorDiff(icon, s.colors)) {
-    props.push(
-      `  colors={{ primary: '${s.colors.primary}', accent: '${s.colors.accent}', eye: '${s.colors.eye}', screen: '${s.colors.screen}' }}`
-    );
-  }
-  if (s.pixelGap > 0) props.push(`  pixelGap={${s.pixelGap}}`);
-  props.push(`  eyeTrack={${s.eyeTrack}}`);
-  if (s.hoverEffect !== 'none') props.push(`  hoverEffect="${s.hoverEffect}"`);
-  if (s.clickEffect !== 'none') props.push(`  clickEffect="${s.clickEffect}"`);
-  if (s.sound !== 'none') props.push(`  sound="${s.sound}"`);
-  if (s.speed !== 1) props.push(`  speed={${s.speed}}`);
-
-  const overridesStr = formatOverridesObj(s.pixelOverrides);
-  if (overridesStr) {
-    props.push(`  pixelOverrides={${overridesStr}}`);
-  }
-
-  props.push(tailwind ? `  class="${getTailwindWrapperClasses(s)}"` : `  class="kibit-avatar"`);
-
-  if (s.interactivePixels) {
-    props.push(`  onPixelEnter={(px) => console.log('hover', px.x, px.y, px.layer)}`);
-    props.push(`  onPixelClick={(px) => console.log('click', px.x, px.y, px.layer)}`);
-  }
-
-  const styleBlock = tailwind
-    ? ''
-    : `
+    const props: string[] = [];
+    props.push(`  size={${s.size}}`);
+    props.push(`  state="${s.state}"`);
+    if (s.flavor !== '3d')
+        props.push(`  flavor="${s.flavor}"`);
+    if (hasColorDiff(icon, s.colors)) {
+        props.push(`  colors={{ primary: '${s.colors.primary}', accent: '${s.colors.accent}', eye: '${s.colors.eye}', screen: '${s.colors.screen}' }}`);
+    }
+    if (s.pixelGap > 0)
+        props.push(`  pixelGap={${s.pixelGap}}`);
+    props.push(`  eyeTrack={${s.eyeTrack}}`);
+    if (s.hoverEffect !== 'none')
+        props.push(`  hoverEffect="${s.hoverEffect}"`);
+    if (s.clickEffect !== 'none')
+        props.push(`  clickEffect="${s.clickEffect}"`);
+    if (s.sound !== 'none')
+        props.push(`  sound="${s.sound}"`);
+    if (s.speed !== 1)
+        props.push(`  speed={${s.speed}}`);
+    const overridesStr = formatOverridesObj(s.pixelOverrides);
+    if (overridesStr) {
+        props.push(`  pixelOverrides={${overridesStr}}`);
+    }
+    props.push(tailwind ? `  class="${getTailwindWrapperClasses(s)}"` : `  class="kibit-avatar"`);
+    if (s.interactivePixels) {
+        props.push(`  onPixelEnter={(px) => console.log('hover', px.x, px.y, px.layer)}`);
+        props.push(`  onPixelClick={(px) => console.log('click', px.x, px.y, px.layer)}`);
+    }
+    const styleBlock = tailwind
+        ? ''
+        : `
 <style>
   :global(.kibit-avatar) {
     display: inline-flex;
@@ -603,11 +561,8 @@ function generateSveltePackage(icon: AgentIconData, s: InspectorSettings, tailwi
   }
   :global(.kibit-avatar:hover) { transform: translateY(-4px); }
 </style>`;
-
-  return `<script lang="ts">
-  import { ${icon.componentName} } from 'kibit/svelte';${
-    tailwind ? '' : "\n  import 'kibit/styles.css';"
-  }
+    return `<script lang="ts">
+  import { ${icon.componentName} } from 'kibit/svelte';${tailwind ? '' : "\n  import 'kibit/styles.css';"}
 </script>
 
 <${icon.componentName}
@@ -615,17 +570,15 @@ ${props.join('\n')}
 />${styleBlock}
 `;
 }
-
 function generateSvelteSource(icon: AgentIconData, s: InspectorSettings, tailwind: boolean): string {
-  const { palette, deepShade, screenTint, pixels } = compactPixelList(icon, s);
-  const pixelLines = pixels
-    .map((p) => `    { x: ${p.x}, y: ${p.y}, layer: '${p.layer}', fill: '${p.fill}' }`)
-    .join(',\n');
-
-  const wrapperClass = tailwind ? getTailwindWrapperClasses(s) : 'kibit-root';
-  const styleBlock = tailwind
-    ? ''
-    : `
+    const { palette, deepShade, screenTint, pixels } = compactPixelList(icon, s);
+    const pixelLines = pixels
+        .map((p) => `    { x: ${p.x}, y: ${p.y}, layer: '${p.layer}', fill: '${p.fill}' }`)
+        .join(',\n');
+    const wrapperClass = tailwind ? getTailwindWrapperClasses(s) : 'kibit-root';
+    const styleBlock = tailwind
+        ? ''
+        : `
 <style>
   .kibit-root {
     display: inline-flex;
@@ -637,19 +590,16 @@ function generateSvelteSource(icon: AgentIconData, s: InspectorSettings, tailwin
     transition: transform 140ms steps(4);
   }
   .kibit-root:hover {
-    transform: ${
-      s.hoverEffect === 'bounce'
-        ? 'translateY(-4px)'
-        : s.hoverEffect === 'glitch'
-          ? 'skewX(3deg)'
-          : s.hoverEffect === 'scatter' || s.hoverEffect === 'ripple'
-            ? 'scale(1.05)'
-            : 'none'
-    };
+    transform: ${s.hoverEffect === 'bounce'
+            ? 'translateY(-4px)'
+            : s.hoverEffect === 'glitch'
+                ? 'skewX(3deg)'
+                : s.hoverEffect === 'scatter' || s.hoverEffect === 'ripple'
+                    ? 'scale(1.05)'
+                    : 'none'};
   }
 </style>`;
-
-  return `<script lang="ts">
+    return `<script lang="ts">
   import { onDestroy, onMount } from 'svelte';
 
   export let size = ${s.size};
@@ -733,13 +683,11 @@ ${pixelLines}
         y={px.y + pad + (px.layer === 'eye' && eyeTrack ? eye.y : burst && '${s.clickEffect}' === 'jump' ? -1.1 : 0)}
         width={cell}
         height={cell}
-        fill={pixelFill(px)}${
-          s.interactivePixels
-            ? `
+        fill={pixelFill(px)}${s.interactivePixels
+        ? `
         on:mouseenter={() => onPixelEnter?.({ x: px.x, y: px.y, layer: px.layer, color: pixelFill(px) })}
         on:click={() => onPixelClick?.({ x: px.x, y: px.y, layer: px.layer, color: pixelFill(px) })}`
-            : ''
-        }
+        : ''}
       />
       {#if dot}
         <rect
@@ -755,80 +703,64 @@ ${pixelLines}
 </span>${styleBlock}
 `;
 }
-
-/* ============================================================================
-   UNIFIED ENTRY POINT
-   ============================================================================ */
-export function generateFrameworkCode(
-  icon: AgentIconData,
-  settings: InspectorSettings,
-  framework: FrameworkId,
-  mode: CodeMode,
-  tailwind: boolean
-): GeneratedCodeResult {
-  if (framework === 'elm') {
-    const code = generateElmModule(icon, {
-      size: settings.size,
-      state: settings.state,
-      colors: settings.colors,
-      flavor: settings.flavor,
-      pixelRadius: 0,
-      pixelGap: settings.pixelGap,
-      eyeTrack: settings.eyeTrack,
-      hoverEffect: settings.hoverEffect,
-      clickEffect: settings.clickEffect,
-      sound: settings.sound,
-      speed: settings.speed,
-      interactivePixels: settings.interactivePixels,
-      tailwind,
-      pixelOverrides: settings.pixelOverrides
-    });
+export function generateFrameworkCode(icon: AgentIconData, settings: InspectorSettings, framework: FrameworkId, mode: CodeMode, tailwind: boolean): GeneratedCodeResult {
+    if (framework === 'elm') {
+        const code = generateElmModule(icon, {
+            size: settings.size,
+            state: settings.state,
+            colors: settings.colors,
+            flavor: settings.flavor,
+            pixelRadius: 0,
+            pixelGap: settings.pixelGap,
+            eyeTrack: settings.eyeTrack,
+            hoverEffect: settings.hoverEffect,
+            clickEffect: settings.clickEffect,
+            sound: settings.sound,
+            speed: settings.speed,
+            interactivePixels: settings.interactivePixels,
+            tailwind,
+            pixelOverrides: settings.pixelOverrides
+        });
+        return {
+            filename: `Kibit/${icon.componentName}.elm`,
+            language: 'elm',
+            code,
+            installCmd: null,
+            lineCount: code.split('\n').length
+        };
+    }
+    if (framework === 'react') {
+        const code = mode === 'bun'
+            ? generateReactPackage(icon, settings, tailwind)
+            : generateReactSource(icon, settings, tailwind);
+        return {
+            filename: mode === 'bun' ? `AgentAvatar.tsx` : `${icon.componentName}.tsx`,
+            language: 'tsx',
+            code,
+            installCmd: mode === 'bun' ? 'bun add kibit' : null,
+            lineCount: code.split('\n').length
+        };
+    }
+    if (framework === 'vue') {
+        const code = mode === 'bun'
+            ? generateVuePackage(icon, settings, tailwind)
+            : generateVueSource(icon, settings, tailwind);
+        return {
+            filename: mode === 'bun' ? `AgentAvatar.vue` : `${icon.componentName}.vue`,
+            language: 'vue',
+            code,
+            installCmd: mode === 'bun' ? 'bun add kibit' : null,
+            lineCount: code.split('\n').length
+        };
+    }
+    const code = mode === 'bun'
+        ? generateSveltePackage(icon, settings, tailwind)
+        : generateSvelteSource(icon, settings, tailwind);
     return {
-      filename: `Kibit/${icon.componentName}.elm`,
-      language: 'elm',
-      code,
-      installCmd: null,
-      lineCount: code.split('\n').length
+        filename: mode === 'bun' ? `AgentAvatar.svelte` : `${icon.componentName}.svelte`,
+        language: 'svelte',
+        code,
+        installCmd: mode === 'bun' ? 'bun add kibit' : null,
+        lineCount: code.split('\n').length
     };
-  }
-
-  if (framework === 'react') {
-    const code =
-      mode === 'bun'
-        ? generateReactPackage(icon, settings, tailwind)
-        : generateReactSource(icon, settings, tailwind);
-    return {
-      filename: mode === 'bun' ? `AgentAvatar.tsx` : `${icon.componentName}.tsx`,
-      language: 'tsx',
-      code,
-      installCmd: mode === 'bun' ? 'bun add kibit' : null,
-      lineCount: code.split('\n').length
-    };
-  }
-
-  if (framework === 'vue') {
-    const code =
-      mode === 'bun'
-        ? generateVuePackage(icon, settings, tailwind)
-        : generateVueSource(icon, settings, tailwind);
-    return {
-      filename: mode === 'bun' ? `AgentAvatar.vue` : `${icon.componentName}.vue`,
-      language: 'vue',
-      code,
-      installCmd: mode === 'bun' ? 'bun add kibit' : null,
-      lineCount: code.split('\n').length
-    };
-  }
-
-  const code =
-    mode === 'bun'
-      ? generateSveltePackage(icon, settings, tailwind)
-      : generateSvelteSource(icon, settings, tailwind);
-  return {
-    filename: mode === 'bun' ? `AgentAvatar.svelte` : `${icon.componentName}.svelte`,
-    language: 'svelte',
-    code,
-    installCmd: mode === 'bun' ? 'bun add kibit' : null,
-    lineCount: code.split('\n').length
-  };
 }

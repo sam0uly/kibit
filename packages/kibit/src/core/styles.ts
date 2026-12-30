@@ -31,5 +31,4 @@ export const KIBIT_CSS = `/* kibit optional vanilla stylesheet */
   overflow: visible;
 }
 `;
-
 export const PIXAGENTS_CSS = KIBIT_CSS;
