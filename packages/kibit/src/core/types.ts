@@ -49,7 +49,8 @@ export type AgentCategory =
   | 'dojo'
   | 'carnival'
   | 'arctic'
-  | 'cinema';
+  | 'cinema'
+  | 'charm';
 
 export interface CategoryMeta {
   id: AgentCategory;
@@ -95,6 +96,7 @@ export const AGENT_CATEGORIES: readonly CategoryMeta[] = [
   { id: 'carnival', code: '34', label: 'Circus & fair', subtitle: 'Midway tents, rides & prizes' },
   { id: 'arctic', code: '35', label: 'Frost & tundra', subtitle: 'Glaciers, huskies & snow lodges' },
   { id: 'cinema', code: '36', label: 'Film & stage', subtitle: '35mm reels, marquees & spotlight' },
+  { id: 'charm', code: '37', label: 'Charm', subtitle: 'Sweet companions & pixel affection' }
 ] as const;
 
 export type AgentId = string;
