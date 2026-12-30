@@ -3,12 +3,14 @@ import { AGENTS_PACK } from './packs/agents.js';
 import { NATURE_PACK } from './packs/nature.js';
 import { OBJECTS_PACK } from './packs/objects.js';
 import { ARCADE_PACK } from './packs/arcade.js';
+import { RPG_PACK } from './packs/rpg.js';
 
 const ALL_RAW_ICONS: readonly RawAgentIcon[] = [
   ...AGENTS_PACK,
   ...NATURE_PACK,
   ...OBJECTS_PACK,
-  ...ARCADE_PACK
+  ...ARCADE_PACK,
+  ...RPG_PACK
 ];
 
 export const AGENT_ICONS: readonly AgentIconData[] = ALL_RAW_ICONS.map((item, idx) => ({
