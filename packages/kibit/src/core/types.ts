@@ -16,7 +16,8 @@ export type PixelFlavor = '3d' | '2d' | 'dither';
 export type AgentCategory =
   | 'agents'
   | 'nature'
-  | 'objects';
+  | 'objects'
+  | 'arcade';
 
 export interface CategoryMeta {
   id: AgentCategory;
@@ -29,6 +30,7 @@ export const AGENT_CATEGORIES: readonly CategoryMeta[] = [
   { id: 'agents', code: '01', label: 'Ai agents', subtitle: 'Bots & autonomous cores' },
   { id: 'nature', code: '02', label: 'Nature', subtitle: 'Fauna, flora & critters' },
   { id: 'objects', code: '03', label: 'Objects', subtitle: 'Everyday artifacts alive' },
+  { id: 'arcade', code: '04', label: 'Arcade', subtitle: 'Coin-op & cabinet legends' },
 ] as const;
 
 export type AgentId = string;
