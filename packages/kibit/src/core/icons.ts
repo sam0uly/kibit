@@ -23,6 +23,7 @@ import { STATIONERY_PACK } from './packs/stationery.js';
 import { BIRDS_PACK } from './packs/birds.js';
 import { WEATHER_PACK } from './packs/weather.js';
 import { FANTASY_PACK } from './packs/fantasy.js';
+import { RETRO_PACK } from './packs/retro.js';
 
 const ALL_RAW_ICONS: readonly RawAgentIcon[] = [
   ...AGENTS_PACK,
@@ -48,7 +49,8 @@ const ALL_RAW_ICONS: readonly RawAgentIcon[] = [
   ...STATIONERY_PACK,
   ...BIRDS_PACK,
   ...WEATHER_PACK,
-  ...FANTASY_PACK
+  ...FANTASY_PACK,
+  ...RETRO_PACK
 ];
 
 export const AGENT_ICONS: readonly AgentIconData[] = ALL_RAW_ICONS.map((item, idx) => ({
