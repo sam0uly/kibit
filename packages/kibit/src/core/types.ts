@@ -1,0 +1,183 @@
+export type PixelLayer =
+  | 'primary'
+  | 'shade'
+  | 'highlight'
+  | 'accent'
+  | 'screen'
+  | 'eye'
+  | 'mouth'
+  | 'spark'
+  | 'custom';
+
+export type PixelChar = '.' | 'P' | 'S' | 'H' | 'A' | 'B' | 'E' | 'M';
+
+export type PixelFlavor = '3d' | '2d' | 'dither';
+
+export type AgentCategory = string;
+
+export interface CategoryMeta {
+  id: AgentCategory;
+  code: string;
+  label: string;
+  subtitle: string;
+}
+
+export const AGENT_CATEGORIES: readonly CategoryMeta[] = [
+
+] as const;
+
+export type AgentId = string;
+
+export type AgentState =
+  | 'idle'
+  | 'thinking'
+  | 'speaking'
+  | 'happy'
+  | 'sleep'
+  | 'alert';
+
+export type HoverEffect =
+  | 'none'
+  | 'hop'
+  | 'float'
+  | 'wiggle'
+  | 'pulse'
+  | 'wave'
+  | 'peek'
+  | 'shiver'
+
+  | 'bounce'
+  | 'glitch'
+  | 'scatter'
+  | 'ripple';
+
+export type ClickEffect =
+  | 'none'
+  | 'jump'
+  | 'wink'
+  | 'confetti'
+  | 'spin'
+  | 'squash'
+  | 'nod'
+  | 'spark'
+  | 'blush'
+
+  | 'burst'
+  | 'scramble';
+
+export type SoundEffect = 'none' | 'blip' | 'pop' | 'chime' | 'coin' | 'synth';
+
+export interface AgentPalette {
+  primary: string;
+  accent: string;
+  eye: string;
+  screen: string;
+  shade?: string;
+  highlight?: string;
+  mouth?: string;
+}
+
+export interface ResolvedPalette {
+  primary: string;
+  shade: string;
+  highlight: string;
+  accent: string;
+  screen: string;
+  eye: string;
+  mouth: string;
+}
+
+export interface RawAgentIcon {
+  id: string;
+  name: string;
+  componentName: string;
+  category: AgentCategory;
+  role: string;
+  tagline: string;
+  grid: readonly string[];
+  eyeBgChar: 'B' | 'P' | 'A';
+  defaultColors: AgentPalette;
+  defaultHover: HoverEffect;
+  defaultClick: ClickEffect;
+  defaultSound?: SoundEffect;
+}
+
+export interface AgentIconData extends RawAgentIcon {
+  index: string;
+}
+
+export interface PixelEvent {
+  x: number;
+  y: number;
+  layer: PixelLayer;
+  color: string;
+  agentId: AgentId;
+}
+
+export interface PixelOverrideMap {
+  [coord: string]: string | null;
+}
+
+export interface RenderedPixel {
+  key: string;
+  x: number;
+  y: number;
+  drawX: number;
+  drawY: number;
+  size: number;
+
+  width?: number;
+
+  height?: number;
+  radius: number;
+  fill: string;
+  opacity: number;
+  layer: PixelLayer;
+}
+
+export interface AgentRenderOptions {
+  size?: number;
+  state?: AgentState;
+  colors?: Partial<AgentPalette>;
+
+  flavor?: PixelFlavor;
+
+  flat?: boolean;
+  pixelRadius?: number;
+  pixelGap?: number;
+  eyeTrack?: boolean;
+  hoverEffect?: HoverEffect;
+  clickEffect?: ClickEffect;
+  speed?: number;
+  pixelOverrides?: PixelOverrideMap;
+  eyeOffset?: { x: number; y: number };
+  hovered?: boolean;
+  clickProgress?: number;
+  time?: number;
+}
+
+export interface AgentComponentProps {
+  size?: number;
+  state?: AgentState;
+  colors?: Partial<AgentPalette>;
+
+  flavor?: PixelFlavor;
+
+  flat?: boolean;
+  pixelRadius?: number;
+  pixelGap?: number;
+  eyeTrack?: boolean;
+  hoverEffect?: HoverEffect;
+  clickEffect?: ClickEffect;
+
+  sound?: SoundEffect;
+  speed?: number;
+  interactive?: boolean;
+  pixelOverrides?: PixelOverrideMap;
+  className?: string;
+  title?: string;
+  onPixelClick?: (pixel: PixelEvent) => void;
+  onPixelEnter?: (pixel: PixelEvent) => void;
+  onPixelLeave?: (pixel: PixelEvent) => void;
+  onAgentClick?: () => void;
+}
