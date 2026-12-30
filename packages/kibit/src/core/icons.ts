@@ -1,10 +1,12 @@
 import type { AgentCategory, AgentIconData, AgentId, RawAgentIcon } from './types.js';
 import { AGENTS_PACK } from './packs/agents.js';
 import { NATURE_PACK } from './packs/nature.js';
+import { OBJECTS_PACK } from './packs/objects.js';
 
 const ALL_RAW_ICONS: readonly RawAgentIcon[] = [
   ...AGENTS_PACK,
-  ...NATURE_PACK
+  ...NATURE_PACK,
+  ...OBJECTS_PACK
 ];
 
 export const AGENT_ICONS: readonly AgentIconData[] = ALL_RAW_ICONS.map((item, idx) => ({
