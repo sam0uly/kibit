@@ -32,3 +32,8 @@ The Tangled source repository is private; the package is public on the npm regis
 ```bash
 bun run publish:pkg
 ```
+
+## LLM Endpoints
+
+- `/llms.txt` provides the generated summary index.
+- `/llms-full.txt` provides the complete catalog and usage examples.
