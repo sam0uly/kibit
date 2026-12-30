@@ -23,4 +23,28 @@ const { AGENT_ICONS } = await import(resolve(distDir, 'core/icons.js'));
 const { AGENT_CATEGORIES } = await import(resolve(distDir, 'core/types.js'));
 writeFileSync(resolve(distDir, 'styles.css'), KIBIT_CSS, 'utf8');
 
+const reactIndexJs =
+  [
+    `export * from './base.js';`,
+    `import { createNamedAgent } from './base.js';`,
+    ...AGENT_ICONS.map(
+      (icon) =>
+        `export const ${icon.componentName} = createNamedAgent('${icon.id}', '${icon.componentName}');`
+    )
+  ].join('\n') + '\n';
+
+const reactIndexDts =
+  [
+    `import type React from 'react';`,
+    `import type { NamedReactAgentProps } from './base.js';`,
+    `export * from './base.js';`,
+    ...AGENT_ICONS.map(
+      (icon) => `export declare const ${icon.componentName}: React.FC<NamedReactAgentProps>;`
+    )
+  ].join('\n') + '\n';
+
+writeFileSync(resolve(reactDist, 'index.js'), reactIndexJs, 'utf8');
+writeFileSync(resolve(reactDist, 'index.d.ts'), reactIndexDts, 'utf8');
+
+// 5. Generate Vue 3 index.js + index.d.ts exporting PixelAgent + all named components
 console.log(`Built kibit (${AGENT_ICONS.length} dudes across ${AGENT_CATEGORIES.length} worlds) -> ${distDir}`);
