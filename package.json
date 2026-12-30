@@ -13,6 +13,8 @@
     "generate:llms": "bun run build:pkg && bun run --cwd web generate:llms",
     "build:web": "bun run --cwd web build",
     "build": "bun run build:pkg && bun run build:web",
-    "test": "bun run build:pkg && bun --cwd packages/kibit test"
+    "test": "bun run build:pkg && bun --cwd packages/kibit test",
+    "pack:check": "bun run build:pkg && bun pm --cwd packages/kibit pack --dry-run",
+    "publish:pkg": "bun run build:pkg && bun publish --cwd packages/kibit --access public"
   }
 }
