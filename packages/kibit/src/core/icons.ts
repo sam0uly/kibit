@@ -33,6 +33,7 @@ import { CRAFTS_PACK } from './packs/crafts.js';
 import { DESERT_PACK } from './packs/desert.js';
 import { DOJO_PACK } from './packs/dojo.js';
 import { CARNIVAL_PACK } from './packs/carnival.js';
+import { ARCTIC_PACK } from './packs/arctic.js';
 
 const ALL_RAW_ICONS: readonly RawAgentIcon[] = [
   ...AGENTS_PACK,
@@ -68,7 +69,8 @@ const ALL_RAW_ICONS: readonly RawAgentIcon[] = [
   ...CRAFTS_PACK,
   ...DESERT_PACK,
   ...DOJO_PACK,
-  ...CARNIVAL_PACK
+  ...CARNIVAL_PACK,
+  ...ARCTIC_PACK
 ];
 
 export const AGENT_ICONS: readonly AgentIconData[] = ALL_RAW_ICONS.map((item, idx) => ({
