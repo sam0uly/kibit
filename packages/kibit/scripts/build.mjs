@@ -47,4 +47,25 @@ writeFileSync(resolve(reactDist, 'index.js'), reactIndexJs, 'utf8');
 writeFileSync(resolve(reactDist, 'index.d.ts'), reactIndexDts, 'utf8');
 
 // 5. Generate Vue 3 index.js + index.d.ts exporting PixelAgent + all named components
+const vueIndexJs =
+  [
+    `export * from './base.js';`,
+    `import { createNamedVueAgent } from './base.js';`,
+    ...AGENT_ICONS.map(
+      (icon) =>
+        `export const ${icon.componentName} = createNamedVueAgent('${icon.id}', '${icon.componentName}');`
+    )
+  ].join('\n') + '\n';
+
+const vueIndexDts =
+  [
+    `import type { createNamedVueAgent } from './base.js';`,
+    `export * from './base.js';`,
+    `type NamedVueAgent = ReturnType<typeof createNamedVueAgent>;`,
+    ...AGENT_ICONS.map((icon) => `export declare const ${icon.componentName}: NamedVueAgent;`)
+  ].join('\n') + '\n';
+
+writeFileSync(resolve(vueDist, 'index.js'), vueIndexJs, 'utf8');
+writeFileSync(resolve(vueDist, 'index.d.ts'), vueIndexDts, 'utf8');
+
 console.log(`Built kibit (${AGENT_ICONS.length} dudes across ${AGENT_CATEGORIES.length} worlds) -> ${distDir}`);
