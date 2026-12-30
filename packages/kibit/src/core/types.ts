@@ -28,7 +28,8 @@ export type AgentCategory =
   | 'ocean'
   | 'bugs'
   | 'dinosaurs'
-  | 'vehicles';
+  | 'vehicles'
+  | 'sports';
 
 export interface CategoryMeta {
   id: AgentCategory;
@@ -53,6 +54,7 @@ export const AGENT_CATEGORIES: readonly CategoryMeta[] = [
   { id: 'bugs', code: '13', label: 'Bugs', subtitle: 'Insects & tiny crawlers' },
   { id: 'dinosaurs', code: '14', label: 'Dinosaurs', subtitle: 'Prehistoric & fossils' },
   { id: 'vehicles', code: '15', label: 'Machines', subtitle: 'Tiny rides & vessels' },
+  { id: 'sports', code: '16', label: 'Play & toys', subtitle: 'Board, sport & tabletop' },
 ] as const;
 
 export type AgentId = string;
