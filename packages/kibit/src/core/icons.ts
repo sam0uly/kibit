@@ -12,6 +12,7 @@ import { CYBER_PACK } from './packs/cyber.js';
 import { ELEMENTS_PACK } from './packs/elements.js';
 import { OCEAN_PACK } from './packs/ocean.js';
 import { BUGS_PACK } from './packs/bugs.js';
+import { DINOSAURS_PACK } from './packs/dinosaurs.js';
 
 const ALL_RAW_ICONS: readonly RawAgentIcon[] = [
   ...AGENTS_PACK,
@@ -26,7 +27,8 @@ const ALL_RAW_ICONS: readonly RawAgentIcon[] = [
   ...CYBER_PACK,
   ...ELEMENTS_PACK,
   ...OCEAN_PACK,
-  ...BUGS_PACK
+  ...BUGS_PACK,
+  ...DINOSAURS_PACK
 ];
 
 export const AGENT_ICONS: readonly AgentIconData[] = ALL_RAW_ICONS.map((item, idx) => ({
