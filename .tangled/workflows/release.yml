@@ -1,6 +1,7 @@
 when:
   - event: ["push"]
     tag: ["v*"]
+  - event: ["manual"]
 
 engine: microvm
 image: nixos
