@@ -1,4 +1,4 @@
-# kibit — Complete LLM Reference & Code Catalog
+# kibit 〜 Complete LLM Reference & Code Catalog
 
 > 725 hackable 16x16 pixel dudes across 37 worlds. Zero runtime dependencies. Supports React, Vue 3, Svelte, Vanilla JS, SVG SSR, and Elm.
 
@@ -84,7 +84,7 @@ const elmModule = generateElmModule(getAgentIcon('<id>'), { size: 64, flavor: '2
 
 ### 01 · Ai agents (`agents`, 20 dudes)
 
-Bots & autonomous cores — https://kibitars.fly.dev/?world=agents
+Bots & autonomous cores 〜 https://kibitars.fly.dev/?world=agents
 
 #### #001 BitBot (`bit-bot`)
 - Role: Assistant | World: `agents` | Hover: `bounce` | Click: `burst` | Sound: `blip`
@@ -648,7 +648,7 @@ A.HPBBBBBBBBPS.A
 
 ### 02 · Nature (`nature`, 24 dudes)
 
-Fauna, flora & critters — https://kibitars.fly.dev/?world=nature
+Fauna, flora & critters 〜 https://kibitars.fly.dev/?world=nature
 
 #### #021 FrogHop (`frog-hop`)
 - Role: Scout | World: `nature` | Hover: `bounce` | Click: `jump` | Sound: `blip`
@@ -1324,7 +1324,7 @@ HPPBBEEBBEEBBPPS
 
 ### 03 · Objects (`objects`, 20 dudes)
 
-Everyday artifacts alive — https://kibitars.fly.dev/?world=objects
+Everyday artifacts alive 〜 https://kibitars.fly.dev/?world=objects
 
 #### #045 BrewBot (`brew-bot`)
 - Role: Fuel | World: `objects` | Hover: `bounce` | Click: `jump` | Sound: `blip`
@@ -1888,7 +1888,7 @@ APPHPEEPPEEPS.PP
 
 ### 04 · Arcade (`arcade`, 20 dudes)
 
-Coin-op & cabinet legends — https://kibitars.fly.dev/?world=arcade
+Coin-op & cabinet legends 〜 https://kibitars.fly.dev/?world=arcade
 
 #### #065 InvaderX (`invader-x`)
 - Role: Swarm | World: `arcade` | Hover: `glitch` | Click: `scramble` | Sound: `blip`
@@ -2452,7 +2452,7 @@ P.HPPPEEPPEEPS.P
 
 ### 05 · Retro rpg (`rpg`, 20 dudes)
 
-Dungeon & fantasy kin — https://kibitars.fly.dev/?world=rpg
+Dungeon & fantasy kin 〜 https://kibitars.fly.dev/?world=rpg
 
 #### #085 KnightBit (`knight-bit`)
 - Role: Guard | World: `rpg` | Hover: `bounce` | Click: `wink` | Sound: `blip`
@@ -3016,7 +3016,7 @@ BBBBB.HHHH.BBBBB
 
 ### 06 · Cosmos (`cosmos`, 20 dudes)
 
-Orbital & deep space — https://kibitars.fly.dev/?world=cosmos
+Orbital & deep space 〜 https://kibitars.fly.dev/?world=cosmos
 
 #### #105 AstroKid (`astro-kid`)
 - Role: Explorer | World: `cosmos` | Hover: `bounce` | Click: `jump` | Sound: `blip`
@@ -3580,7 +3580,7 @@ BBBBBBBPPBBBBBBB
 
 ### 07 · Snacks (`food`, 20 dudes)
 
-Street food & savory bites — https://kibitars.fly.dev/?world=food
+Street food & savory bites 〜 https://kibitars.fly.dev/?world=food
 
 #### #125 RamenBwl (`ramen-bwl`)
 - Role: Noodle | World: `food` | Hover: `bounce` | Click: `jump` | Sound: `blip`
@@ -4144,7 +4144,7 @@ BHPPPAEAAEAAPPPB
 
 ### 08 · Yokai (`yokai`, 20 dudes)
 
-Myth & folklore spirits — https://kibitars.fly.dev/?world=yokai
+Myth & folklore spirits 〜 https://kibitars.fly.dev/?world=yokai
 
 #### #145 DarumaGo (`daruma-go`)
 - Role: Goal | World: `yokai` | Hover: `bounce` | Click: `jump` | Sound: `blip`
@@ -4708,7 +4708,7 @@ A.PP..BBBB..PP.A
 
 ### 09 · Synth (`music`, 20 dudes)
 
-Audio, lo-fi & chiptune — https://kibitars.fly.dev/?world=music
+Audio, lo-fi & chiptune 〜 https://kibitars.fly.dev/?world=music
 
 #### #165 ModSynth (`mod-synth`)
 - Role: Modular | World: `music` | Hover: `glitch` | Click: `burst` | Sound: `blip`
@@ -5272,7 +5272,7 @@ A...SSBBBBSS....
 
 ### 10 · Cyber (`cyber`, 20 dudes)
 
-Dev, kernel & hacker lore — https://kibitars.fly.dev/?world=cyber
+Dev, kernel & hacker lore 〜 https://kibitars.fly.dev/?world=cyber
 
 #### #185 KeyCap (`key-cap`)
 - Role: Trigger | World: `cyber` | Hover: `bounce` | Click: `jump` | Sound: `blip`
@@ -5836,7 +5836,7 @@ AA............AA
 
 ### 11 · Elements (`elements`, 20 dudes)
 
-Weather & micro-worlds — https://kibitars.fly.dev/?world=elements
+Weather & micro-worlds 〜 https://kibitars.fly.dev/?world=elements
 
 #### #205 CampFir (`camp-fir`)
 - Role: Warmth | World: `elements` | Hover: `ripple` | Click: `burst` | Sound: `blip`
@@ -6400,7 +6400,7 @@ SSSSSSSSSSSSSSSS
 
 ### 12 · Deep sea (`ocean`, 20 dudes)
 
-Reef & marine life — https://kibitars.fly.dev/?world=ocean
+Reef & marine life 〜 https://kibitars.fly.dev/?world=ocean
 
 #### #225 AnglerPx (`angler-px`)
 - Role: Abyss | World: `ocean` | Hover: `ripple` | Click: `burst` | Sound: `blip`
@@ -6964,7 +6964,7 @@ AHPPBEEBBEEBPPSA
 
 ### 13 · Bugs (`bugs`, 20 dudes)
 
-Insects & tiny crawlers — https://kibitars.fly.dev/?world=bugs
+Insects & tiny crawlers 〜 https://kibitars.fly.dev/?world=bugs
 
 #### #245 ManTis (`man-tis`)
 - Role: Ninja | World: `bugs` | Hover: `glitch` | Click: `jump` | Sound: `blip`
@@ -7528,7 +7528,7 @@ HPPPPPBMMBPPPPPS
 
 ### 14 · Dinosaurs (`dinosaurs`, 20 dudes)
 
-Prehistoric & fossils — https://kibitars.fly.dev/?world=dinosaurs
+Prehistoric & fossils 〜 https://kibitars.fly.dev/?world=dinosaurs
 
 #### #265 TriCera (`tri-cera`)
 - Role: Shield | World: `dinosaurs` | Hover: `bounce` | Click: `jump` | Sound: `blip`
@@ -8092,7 +8092,7 @@ PPP.SPPPPPSS.PPP
 
 ### 15 · Machines (`vehicles`, 20 dudes)
 
-Tiny rides & vessels — https://kibitars.fly.dev/?world=vehicles
+Tiny rides & vessels 〜 https://kibitars.fly.dev/?world=vehicles
 
 #### #285 ShinkAn (`shink-an`)
 - Role: Express | World: `vehicles` | Hover: `bounce` | Click: `burst` | Sound: `blip`
@@ -8656,7 +8656,7 @@ AAHPPEEPPEEPPPPS
 
 ### 16 · Play & toys (`sports`, 20 dudes)
 
-Board, sport & tabletop — https://kibitars.fly.dev/?world=sports
+Board, sport & tabletop 〜 https://kibitars.fly.dev/?world=sports
 
 #### #305 SoccEr (`socc-er`)
 - Role: Striker | World: `sports` | Hover: `bounce` | Click: `spin` | Sound: `blip`
@@ -9220,7 +9220,7 @@ A.HPPEEPPEEPPS.A
 
 ### 17 · Spooky (`spooky`, 20 dudes)
 
-Cute midnight creeps — https://kibitars.fly.dev/?world=spooky
+Cute midnight creeps 〜 https://kibitars.fly.dev/?world=spooky
 
 #### #325 PumpKin (`pump-kin`)
 - Role: Harvest | World: `spooky` | Hover: `bounce` | Click: `burst` | Sound: `blip`
@@ -9784,7 +9784,7 @@ PPPPBEEBBEEBPPPP
 
 ### 18 · Alchemy (`magic`, 20 dudes)
 
-Relics, runes & charms — https://kibitars.fly.dev/?world=magic
+Relics, runes & charms 〜 https://kibitars.fly.dev/?world=magic
 
 #### #345 ManaGem (`mana-gem`)
 - Role: Shard | World: `magic` | Hover: `scatter` | Click: `burst` | Sound: `blip`
@@ -10348,7 +10348,7 @@ BB..............
 
 ### 19 · Botanical (`plants`, 20 dudes)
 
-Terrarium & foliage — https://kibitars.fly.dev/?world=plants
+Terrarium & foliage 〜 https://kibitars.fly.dev/?world=plants
 
 #### #365 MonsTer (`mons-ter`)
 - Role: Leaf | World: `plants` | Hover: `ripple` | Click: `wink` | Sound: `blip`
@@ -10912,7 +10912,7 @@ Terrarium & foliage — https://kibitars.fly.dev/?world=plants
 
 ### 20 · Cafe & sweets (`sweet`, 20 dudes)
 
-Pastries, drinks & treats — https://kibitars.fly.dev/?world=sweet
+Pastries, drinks & treats 〜 https://kibitars.fly.dev/?world=sweet
 
 #### #385 CupCak (`cup-cak`)
 - Role: Frosting | World: `sweet` | Hover: `bounce` | Click: `jump` | Sound: `blip`
@@ -11476,7 +11476,7 @@ Pastries, drinks & treats — https://kibitars.fly.dev/?world=sweet
 
 ### 21 · Studio desk (`stationery`, 20 dudes)
 
-Art, paper & tools — https://kibitars.fly.dev/?world=stationery
+Art, paper & tools 〜 https://kibitars.fly.dev/?world=stationery
 
 #### #405 FntPen (`fnt-pen`)
 - Role: Inker | World: `stationery` | Hover: `bounce` | Click: `wink` | Sound: `blip`
@@ -12040,7 +12040,7 @@ HPPPMMPPPPPPPPS.
 
 ### 22 · Birds (`birds`, 20 dudes)
 
-Feathered sky spirits — https://kibitars.fly.dev/?world=birds
+Feathered sky spirits 〜 https://kibitars.fly.dev/?world=birds
 
 #### #425 TouCan (`tou-can`)
 - Role: Tropical | World: `birds` | Hover: `hop` | Click: `jump` | Sound: `blip`
@@ -12604,7 +12604,7 @@ BBABBBABBABBBABB
 
 ### 23 · Sky & time (`weather`, 20 dudes)
 
-Clouds, suns & forecast — https://kibitars.fly.dev/?world=weather
+Clouds, suns & forecast 〜 https://kibitars.fly.dev/?world=weather
 
 #### #445 SunRay (`sun-ray`)
 - Role: Bright | World: `weather` | Hover: `pulse` | Click: `spark` | Sound: `blip`
@@ -13168,7 +13168,7 @@ BBBBBBBBBBBBBBBB
 
 ### 24 · Mythic pets (`fantasy`, 20 dudes)
 
-Fabled companions — https://kibitars.fly.dev/?world=fantasy
+Fabled companions 〜 https://kibitars.fly.dev/?world=fantasy
 
 #### #465 UniCrn (`uni-crn`)
 - Role: Wonder | World: `fantasy` | Hover: `hop` | Click: `confetti` | Sound: `blip`
@@ -13732,7 +13732,7 @@ BBBB.SPPPSS.BBBB
 
 ### 25 · Retro tech (`retro`, 20 dudes)
 
-Pocket gadgets & media — https://kibitars.fly.dev/?world=retro
+Pocket gadgets & media 〜 https://kibitars.fly.dev/?world=retro
 
 #### #485 WalkMn (`walk-mn`)
 - Role: Tape | World: `retro` | Hover: `hop` | Click: `spin` | Sound: `blip`
@@ -14296,7 +14296,7 @@ SPPPPPPPPPPPPPSS
 
 ### 26 · Cozy home (`cozy`, 20 dudes)
 
-Warm household buddies — https://kibitars.fly.dev/?world=cozy
+Warm household buddies 〜 https://kibitars.fly.dev/?world=cozy
 
 #### #505 PilLow (`pil-low`)
 - Role: Rest | World: `cozy` | Hover: `float` | Click: `squash` | Sound: `blip`
@@ -14860,7 +14860,7 @@ BBBBBBBBBBBBBBBB
 
 ### 27 · Wild beasts (`mammals`, 20 dudes)
 
-Savanna, forest & tundra kin — https://kibitars.fly.dev/?world=mammals
+Savanna, forest & tundra kin 〜 https://kibitars.fly.dev/?world=mammals
 
 #### #525 KoalaPx (`koala-px`)
 - Role: Chill | World: `mammals` | Hover: `wiggle` | Click: `wink` | Sound: `blip`
@@ -15424,7 +15424,7 @@ AAAAA......AAAAA
 
 ### 28 · Night street (`street`, 20 dudes)
 
-Neon signs & city corners — https://kibitars.fly.dev/?world=street
+Neon signs & city corners 〜 https://kibitars.fly.dev/?world=street
 
 #### #545 VendMch (`vend-mch`)
 - Role: Refresh | World: `street` | Hover: `pulse` | Click: `confetti` | Sound: `blip`
@@ -15988,7 +15988,7 @@ SSSSSSSSSSSSSSSS
 
 ### 29 · Lab & atoms (`science`, 20 dudes)
 
-Optics, flasks & physics — https://kibitars.fly.dev/?world=science
+Optics, flasks & physics 〜 https://kibitars.fly.dev/?world=science
 
 #### #565 MicroSc (`micro-sc`)
 - Role: Optics | World: `science` | Hover: `peek` | Click: `nod` | Sound: `blip`
@@ -16552,7 +16552,7 @@ BBBBBBBBBBBBB...
 
 ### 30 · High seas (`pirates`, 20 dudes)
 
-Treasure, ships & compasses — https://kibitars.fly.dev/?world=pirates
+Treasure, ships & compasses 〜 https://kibitars.fly.dev/?world=pirates
 
 #### #585 PiratHt (`pirat-ht`)
 - Role: Captain | World: `pirates` | Hover: `wiggle` | Click: `nod` | Sound: `blip`
@@ -17116,7 +17116,7 @@ AAH..BBEEBB..H..
 
 ### 31 · Makers & tools (`crafts`, 20 dudes)
 
-Workshop, craft & studio gear — https://kibitars.fly.dev/?world=crafts
+Workshop, craft & studio gear 〜 https://kibitars.fly.dev/?world=crafts
 
 #### #605 HamMer (`ham-mer`)
 - Role: Builder | World: `crafts` | Hover: `hop` | Click: `squash` | Sound: `blip`
@@ -17680,7 +17680,7 @@ HHPPAAAAAAAAAPPH
 
 ### 32 · Desert & dunes (`desert`, 20 dudes)
 
-Sandstone, oasis & relics — https://kibitars.fly.dev/?world=desert
+Sandstone, oasis & relics 〜 https://kibitars.fly.dev/?world=desert
 
 #### #625 CamelPx (`camel-px`)
 - Role: Caravan | World: `desert` | Hover: `hop` | Click: `nod` | Sound: `blip`
@@ -18244,7 +18244,7 @@ BBEBEBBPPPPPPS.S
 
 ### 33 · Dojo & zen (`dojo`, 20 dudes)
 
-Shogun steel, fans & shrines — https://kibitars.fly.dev/?world=dojo
+Shogun steel, fans & shrines 〜 https://kibitars.fly.dev/?world=dojo
 
 #### #645 KabuTo (`kabu-to`)
 - Role: Shogun | World: `dojo` | Hover: `pulse` | Click: `nod` | Sound: `blip`
@@ -18808,7 +18808,7 @@ SSS.............
 
 ### 34 · Circus & fair (`carnival`, 20 dudes)
 
-Midway tents, rides & prizes — https://kibitars.fly.dev/?world=carnival
+Midway tents, rides & prizes 〜 https://kibitars.fly.dev/?world=carnival
 
 #### #665 BigTop (`big-top`)
 - Role: Midway | World: `carnival` | Hover: `pulse` | Click: `confetti` | Sound: `blip`
@@ -19372,7 +19372,7 @@ Midway tents, rides & prizes — https://kibitars.fly.dev/?world=carnival
 
 ### 35 · Frost & tundra (`arctic`, 20 dudes)
 
-Glaciers, huskies & snow lodges — https://kibitars.fly.dev/?world=arctic
+Glaciers, huskies & snow lodges 〜 https://kibitars.fly.dev/?world=arctic
 
 #### #685 IglooPx (`igloo-px`)
 - Role: Shelter | World: `arctic` | Hover: `pulse` | Click: `blush` | Sound: `blip`
@@ -19936,7 +19936,7 @@ HPPPPPPPPPPPPPPS
 
 ### 36 · Film & stage (`cinema`, 20 dudes)
 
-35mm reels, marquees & spotlight — https://kibitars.fly.dev/?world=cinema
+35mm reels, marquees & spotlight 〜 https://kibitars.fly.dev/?world=cinema
 
 #### #705 FilmRel (`film-rel`)
 - Role: 35mm | World: `cinema` | Hover: `wiggle` | Click: `spin` | Sound: `blip`
@@ -20500,7 +20500,7 @@ SSSSSS....SSSSSS
 
 ### 37 · Charm (`charm`, 1 dudes)
 
-Sweet companions & pixel affection — https://kibitars.fly.dev/?world=charm
+Sweet companions & pixel affection 〜 https://kibitars.fly.dev/?world=charm
 
 #### #725 Motchi (`motchi`)
 - Role: Sweet | World: `charm` | Hover: `none` | Click: `squash` | Sound: `pop`

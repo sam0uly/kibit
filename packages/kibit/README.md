@@ -1,6 +1,6 @@
 # kibit
 
-**725 hackable 16×16 pixel dudes and interactive avatars for AI agents** across **37 worlds** — with **2d flat**, **3d shaded**, and **32×32 micro-Bayer dither** flavors, live cursor eye-tracking, agent states (`idle`, `thinking`, `speaking`, `happy`, `sleep`, `alert`), crisp hover/click animations, optional zero-dependency Web Audio sound feedback (`blip`, `pop`, `chime`, `coin`, `synth`), and pixel-level mouse events for **React**, **Vue 3**, **Svelte**, **Vanilla JS**, and **Elm**.
+**725 hackable 16×16 pixel dudes and interactive avatars for AI agents** across **37 worlds** 〜 with **2d flat**, **3d shaded**, and **32×32 micro-Bayer dither** flavors, live cursor eye-tracking, agent states (`idle`, `thinking`, `speaking`, `happy`, `sleep`, `alert`), crisp hover/click animations, optional zero-dependency Web Audio sound feedback (`blip`, `pop`, `chime`, `coin`, `synth`), and pixel-level mouse events for **React**, **Vue 3**, **Svelte**, **Vanilla JS**, and **Elm**.
 
 ## Install
 

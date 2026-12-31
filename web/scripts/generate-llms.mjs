@@ -17,7 +17,7 @@ for (const icon of AGENT_ICONS) {
 const llmsLines = [
     '# kibit',
     '',
-    `> ${AGENT_ICONS.length} hackable 16x16 pixel dudes across ${AGENT_CATEGORIES.length} worlds in 2d, 3d, and 32x32 micro-Bayer dither flavors — with live mouse eye-tracking, state animations, zero-dependency Web Audio SFX, and React, Vue 3, Svelte, Vanilla JS, and Elm support.`,
+    `> ${AGENT_ICONS.length} hackable 16x16 pixel dudes across ${AGENT_CATEGORIES.length} worlds in 2d, 3d, and 32x32 micro-Bayer dither flavors 〜 with live mouse eye-tracking, state animations, zero-dependency Web Audio SFX, and React, Vue 3, Svelte, Vanilla JS, and Elm support.`,
     '',
     '## Install',
     '',
@@ -32,14 +32,14 @@ const llmsLines = [
     '',
     '## Entry Points',
     '',
-    '- `kibit` — Vanilla DOM (`mountAgent`, `createAgentElement`), SVG (`renderAgentSvg`), core engine (`computeAgentFrame`, `computeEyeOffset`, `resolvePalette`, `playAgentSound`), and catalog (`AGENT_ICONS`, `AGENT_CATEGORIES`, `getAgentIcon`, `getIconsByCategory`).',
-    '- `kibit/core` — Core types, engine, sound, styles, and icon data.',
-    '- `kibit/icons` — Icon catalog exports only.',
-    '- `kibit/react` — `PixelAgent` plus all named React components (e.g. `import { Motchi, BitBot } from "kibit/react"`).',
-    '- `kibit/vue` — `PixelAgent` plus all named Vue 3 components (e.g. `import { Motchi, BitBot } from "kibit/vue"`).',
-    '- `kibit/svelte` — `PixelAgent` plus all named Svelte components (e.g. `import { Motchi, BitBot } from "kibit/svelte"`).',
-    '- `kibit/elm` — `generateElmModule(icon, options)` standalone `.elm` source generator.',
-    '- `kibit/styles.css` — Optional base stylesheet.',
+    '- `kibit` 〜 Vanilla DOM (`mountAgent`, `createAgentElement`), SVG (`renderAgentSvg`), core engine (`computeAgentFrame`, `computeEyeOffset`, `resolvePalette`, `playAgentSound`), and catalog (`AGENT_ICONS`, `AGENT_CATEGORIES`, `getAgentIcon`, `getIconsByCategory`).',
+    '- `kibit/core` 〜 Core types, engine, sound, styles, and icon data.',
+    '- `kibit/icons` 〜 Icon catalog exports only.',
+    '- `kibit/react` 〜 `PixelAgent` plus all named React components (e.g. `import { Motchi, BitBot } from "kibit/react"`).',
+    '- `kibit/vue` 〜 `PixelAgent` plus all named Vue 3 components (e.g. `import { Motchi, BitBot } from "kibit/vue"`).',
+    '- `kibit/svelte` 〜 `PixelAgent` plus all named Svelte components (e.g. `import { Motchi, BitBot } from "kibit/svelte"`).',
+    '- `kibit/elm` 〜 `generateElmModule(icon, options)` standalone `.elm` source generator.',
+    '- `kibit/styles.css` 〜 Optional base stylesheet.',
     '',
     '## Quick Usage',
     '',
@@ -89,12 +89,12 @@ const llmsLines = [
     '',
     ...AGENT_CATEGORIES.map((cat) => {
         const items = iconsByCategory.get(cat.id) ?? [];
-        return `- **${cat.code} · ${cat.label}** (\`${cat.id}\`, ${items.length} dudes) — ${cat.subtitle} — ${SITE_URL}/?world=${cat.id}`;
+        return `- **${cat.code} · ${cat.label}** (\`${cat.id}\`, ${items.length} dudes) 〜 ${cat.subtitle} 〜 ${SITE_URL}/?world=${cat.id}`;
     }),
     ''
 ];
 const fullLines = [
-    '# kibit — Complete LLM Reference & Code Catalog',
+    '# kibit 〜 Complete LLM Reference & Code Catalog',
     '',
     `> ${AGENT_ICONS.length} hackable 16x16 pixel dudes across ${AGENT_CATEGORIES.length} worlds. Zero runtime dependencies. Supports React, Vue 3, Svelte, Vanilla JS, SVG SSR, and Elm.`,
     '',
@@ -183,7 +183,7 @@ for (const cat of AGENT_CATEGORIES) {
     const items = iconsByCategory.get(cat.id) ?? [];
     fullLines.push(`### ${cat.code} · ${cat.label} (\`${cat.id}\`, ${items.length} dudes)`);
     fullLines.push('');
-    fullLines.push(`${cat.subtitle} — ${SITE_URL}/?world=${cat.id}`);
+    fullLines.push(`${cat.subtitle} 〜 ${SITE_URL}/?world=${cat.id}`);
     fullLines.push('');
     for (const icon of items) {
         const c = icon.defaultColors;
