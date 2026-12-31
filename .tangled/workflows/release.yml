@@ -1,0 +1,73 @@
+when:
+  - event: ["push"]
+    tag: ["v*"]
+
+engine: microvm
+image: nixos
+
+clone:
+  depth: 1
+  tags: true
+
+environment:
+  NODE_ENV: "production"
+
+dependencies:
+  - git
+  - curl
+  - jq
+  - unstable#atproto-goat
+
+virtualisation:
+  docker: true
+
+steps:
+  - name: "Build and test"
+    command: |
+      set -euo pipefail
+      docker run --rm -v "$PWD:/app" -w /app oven/bun:1.4.4-alpine bun install --frozen-lockfile
+      docker run --rm -v "$PWD:/app" -w /app oven/bun:1.4.4-alpine bun run build
+      docker run --rm -v "$PWD:/app" -w /app oven/bun:1.4.4-alpine bun run test
+
+  - name: "Publish npm package"
+    command: |
+      set -euo pipefail
+      docker run --rm -e NPM_CONFIG_TOKEN -v "$PWD:/app" -w /app oven/bun:1.4.4-alpine bun publish --cwd packages/kibit --access public
+
+  - name: "Pack release artifact"
+    command: |
+      set -euo pipefail
+      mkdir -p dist
+      docker run --rm -v "$PWD:/app" -w /app oven/bun:1.4.4-alpine bun pm --cwd packages/kibit pack --destination /app/dist
+
+  - name: "Upload tag artifact"
+    command: |
+      set -euo pipefail
+      goat account login -u "$RELEASE_HANDLE" -p "$RELEASE_APP_PASSWORD"
+      file=$(find dist -maxdepth 1 -name '*.tgz' -print -quit)
+      test -n "$file"
+      xrpc="https://$TANGLED_REPO_KNOT/xrpc"
+      token() {
+        goat account service-auth --aud "$TANGLED_REPO_REPO_DID" --lxm "$1"
+      }
+      blob=$(curl -fsS "$xrpc/com.atproto.repo.uploadBlob" \
+        -H "Authorization: Bearer $(token com.atproto.repo.uploadBlob)" \
+        -H "Content-Type: application/gzip" \
+        --data-binary "@$file" | jq -c .blob)
+      jq -n \
+        --arg repo "$TANGLED_REPO_REPO_DID" \
+        --arg oid "$(git rev-parse HEAD)" \
+        --arg name "$(basename "$file")" \
+        --arg now "$(date -u +%Y-%m-%dT%H:%M:%SZ)" \
+        --argjson blob "$blob" \
+        '{repo: $repo, collection: "org.tangled.repo.artifact", record: {
+            "$type": "org.tangled.repo.artifact",
+            subject: {"$type": "org.tangled.git.oid", oid: $oid},
+            name: $name,
+            createdAt: $now,
+            artifact: $blob
+        }}' |
+      curl -fsS "$xrpc/com.atproto.repo.createRecord" \
+        -H "Authorization: Bearer $(token com.atproto.repo.createRecord)" \
+        -H "Content-Type: application/json" \
+        --data-binary @-
